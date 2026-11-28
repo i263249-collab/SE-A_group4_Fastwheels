@@ -782,12 +782,11 @@
       }
     }
 
-    // Create a Listing button click handler
-    // Since no suitable third-page route exists in the project, safely unconnected
+    // Create a Listing button click handler — navigates to My Seller Listings (3rd page)
     if (createListingBtn) {
       createListingBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        alert('Notice: The third page (Create a Listing) route does not currently exist in the project repository. This button is safely unconnected per project specifications.');
+        window.location.href = 'my-listings.html?from=create';
       });
     }
 

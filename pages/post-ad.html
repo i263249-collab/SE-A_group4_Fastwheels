@@ -313,6 +313,146 @@
         width: 100%;
       }
     }
+
+    /* ==========================================================================
+       4th Prototype State: Successfully Submitted Modal
+       Theme: Royal Blue (#1E3A8A / #1D4ED8) & Crimson Red (#DC2626) & White
+       ========================================================================== */
+
+    /* Overlay backdrop */
+    .success-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 50, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInOverlay 0.25s ease;
+    }
+
+    .success-modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Modal card */
+    .success-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(10, 20, 50, 0.35), 0 4px 16px rgba(10, 20, 50, 0.2);
+      padding: 2.5rem 2.25rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      margin: 1rem;
+      position: relative;
+      text-align: center;
+      animation: slideUpModal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideUpModal {
+      from { opacity: 0; transform: translateY(32px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Close button top-right */
+    .success-modal-close {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.18s ease;
+      padding: 0.2rem 0.4rem;
+      border-radius: 50%;
+    }
+
+    .success-modal-close:hover {
+      color: #DC2626;
+      transform: rotate(90deg);
+    }
+
+    /* Icon circle */
+    .success-modal-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.4);
+    }
+
+    .success-modal-icon svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    /* Heading */
+    .success-modal-heading {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1E3A8A;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* Subtext */
+    .success-modal-subtext {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin: 0 0 2rem;
+      line-height: 1.55;
+    }
+
+    /* Primary action button inside modal */
+    .success-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      background: #DC2626;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 2px solid #b91c1c;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .success-modal-btn:hover {
+      background: #b91c1c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.5);
+    }
+
+    .success-modal-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Divider line above submit bar in footer-brand box inside modal */
+    .success-modal-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 1.5rem 0 1.25rem;
+    }
   </style>
 </head>
 <body>
@@ -540,6 +680,65 @@
     </div>
 
   </main>
+
+  <!-- =====================================================================
+       4th Prototype State: "Successfully Submitted" Modal Overlay
+       Shown after valid form submission instead of immediate redirect.
+       Roll No: i263000 | Branch: i263000
+       ===================================================================== -->
+  <div
+    id="success-modal"
+    class="success-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="success-modal-heading"
+    aria-describedby="success-modal-subtext"
+  >
+    <div class="success-modal-card">
+
+      <!-- Close (×) button — top-right -->
+      <button
+        type="button"
+        id="success-modal-close"
+        class="success-modal-close"
+        aria-label="Close modal and reset form"
+        title="Close"
+      >&#215;</button>
+
+      <!-- Car + Checkmark Icon in Royal Blue circle -->
+      <div class="success-modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Car body silhouette -->
+          <path d="M8 28h28v5a2 2 0 01-2 2H10a2 2 0 01-2-2v-5z" fill="#ffffff" opacity="0.9"/>
+          <path d="M9 28l3.5-9h19L35 28" fill="#ffffff" opacity="0.9"/>
+          <rect x="13" y="31" width="4" height="4" rx="2" fill="#1D4ED8"/>
+          <rect x="27" y="31" width="4" height="4" rx="2" fill="#1D4ED8"/>
+          <!-- Checkmark badge (crimson red circle, white tick) -->
+          <circle cx="34" cy="12" r="8" fill="#DC2626"/>
+          <path d="M30 12l3 3 5-5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Heading -->
+      <h2 id="success-modal-heading" class="success-modal-heading">Successfully Submitted</h2>
+
+      <!-- Subtext -->
+      <p id="success-modal-subtext" class="success-modal-subtext">Thank you for listing your car</p>
+
+      <hr class="success-modal-divider">
+
+      <!-- Primary action: proceed to next page -->
+      <button
+        type="button"
+        id="success-modal-proceed"
+        class="success-modal-btn"
+        aria-label="Proceed to Instant Valuation page"
+      >
+        Proceed to Instant Valuation &rarr;
+      </button>
+
+    </div>
+  </div>
 
   <!-- Semantic Footer (Display roll number i263000 only, without name) -->
   <footer class="site-footer" role="contentinfo">
@@ -875,8 +1074,8 @@
         console.warn('Storage write error:', err);
       }
 
-      // Navigate to Instant Valuation page
-      window.location.href = 'instant-valuation.html';
+      // Navigate to Instant Valuation page — Step 3: show success modal instead of redirecting immediately
+      openSuccessModal();
     });
 
     // Check if there is previously submitted data to pre-populate (without clearing)
@@ -905,6 +1104,75 @@
       }
       updatePreviewCard();
     });
+
+    // =========================================================================
+    // 4th Prototype State — Modal Control Functions
+    // Roll No: i263000 | Branch: i263000
+    // =========================================================================
+
+    const successModal    = document.getElementById('success-modal');
+    const modalCloseBtn   = document.getElementById('success-modal-close');
+    const modalProceedBtn = document.getElementById('success-modal-proceed');
+
+    /** Open the success modal and prevent background scroll */
+    function openSuccessModal() {
+      if (!successModal) return;
+      successModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      // Trap focus on the modal card for accessibility
+      modalProceedBtn && modalProceedBtn.focus();
+    }
+
+    /** Close the modal, restore scroll, and reset the form cleanly */
+    function closeSuccessModal() {
+      if (!successModal) return;
+      successModal.classList.remove('active');
+      document.body.style.overflow = '';
+      // Reset the form fields
+      formElement.reset();
+      // Reset model dropdown
+      modelSelect.innerHTML = '<option value="">Select Model</option>';
+      // Clear all validation states
+      [makeSelect, modelSelect, yearSelect, mileageInput, priceInput].forEach(function(field) {
+        field.classList.remove('is-invalid');
+      });
+      [errorMake, errorModel, errorYear, errorMileage, errorPrice].forEach(function(el) {
+        if (el) el.classList.remove('visible');
+      });
+      validationAlert.classList.remove('visible');
+      certifiedCard.classList.remove('active');
+      // Reset preview card to default state
+      updatePreviewCard();
+    }
+
+    // "×" close button — closes modal and resets form
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', closeSuccessModal);
+    }
+
+    // "Proceed to Instant Valuation →" — navigates with data intact
+    if (modalProceedBtn) {
+      modalProceedBtn.addEventListener('click', function() {
+        window.location.href = 'instant-valuation.html';
+      });
+    }
+
+    // Clicking the dark backdrop also closes the modal
+    if (successModal) {
+      successModal.addEventListener('click', function(e) {
+        if (e.target === successModal) {
+          closeSuccessModal();
+        }
+      });
+    }
+
+    // Escape key closes the modal
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && successModal && successModal.classList.contains('active')) {
+        closeSuccessModal();
+      }
+    });
+
   </script>
 </body>
 </html>
