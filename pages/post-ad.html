@@ -460,21 +460,6 @@
   <!-- Accessible Skip Link -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Top Metadata Bar -->
-  <aside class="top-bar" aria-label="Course and Academic Information">
-    <div class="container top-bar-inner">
-      <div class="top-bar-meta">
-        <span class="top-bar-badge">Academic Project</span>
-        <span>Course: Software Engineering (SE-A)</span>
-        <span>Group: <strong>SE-A_Group04</strong></span>
-        <span>Roll No: <strong>i263000</strong></span>
-      </div>
-      <div>
-        <span>Seller Helpline: 042-111-WHEELS (94335) | Fast-Track Verified</span>
-      </div>
-    </div>
-  </aside>
-
   <!-- Semantic Header -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
@@ -494,15 +479,12 @@
         </svg>
       </button>
 
-      <!-- 7-Page Semantic Navigation (Position 7 is Sell Your Car) -->
+      <!-- Main Navigation -->
       <nav id="primary-navigation" class="main-nav" role="navigation" aria-label="Main Navigation">
         <ul class="nav-list">
           <li><a href="../index.html" class="nav-link">Home</a></li>
-          <li><a href="used-cars.html" class="nav-link">Used Cars</a></li>
-          <li><a href="car-details.html" class="nav-link">Featured Specs</a></li>
-          <li><a href="#" class="nav-link" style="opacity: 0.6; cursor: default;" title="Page 4 (Reserved for Group Member)">Page 4</a></li>
-          <li><a href="#" class="nav-link" style="opacity: 0.6; cursor: default;" title="Page 5 (Reserved for Group Member)">Page 5</a></li>
-          <li><a href="#" class="nav-link" style="opacity: 0.6; cursor: default;" title="Page 6 (Reserved for Group Member)">Page 6</a></li>
+          <li><a href="used-cars.html" class="nav-link">Featured Inventory</a></li>
+          <li><a href="car-details.html" class="nav-link">Car Details</a></li>
           <li><a href="post-ad.html" class="nav-link active" aria-current="page">Sell Your Car</a></li>
           <li><a href="../index.html#about-section" class="nav-link">About Us</a></li>
         </ul>
@@ -1070,6 +1052,36 @@
       try {
         localStorage.setItem('fastwheels_valuation_car', JSON.stringify(vehicleData));
         sessionStorage.setItem('fastwheels_valuation_car', JSON.stringify(vehicleData));
+
+        // Save into fastwheels_listings as well so my-listings.html displays it immediately
+        let existingListings = [];
+        try {
+          const rawListings = localStorage.getItem('fastwheels_listings');
+          if (rawListings) existingListings = JSON.parse(rawListings);
+        } catch (e) {}
+
+        const duplicateIndex = existingListings.findIndex(
+          l => l.make === vehicleData.make && l.model === vehicleData.model &&
+               l.year === vehicleData.year && l.price === vehicleData.price
+        );
+
+        const newListingEntry = {
+          make: vehicleData.make,
+          model: vehicleData.model,
+          year: vehicleData.year,
+          mileage: vehicleData.mileage || '—',
+          price: vehicleData.price || 0,
+          certified: vehicleData.certified || false,
+          state: 'creating',
+          createdAt: vehicleData.timestamp || new Date().toISOString()
+        };
+
+        if (duplicateIndex >= 0) {
+          existingListings[duplicateIndex] = newListingEntry;
+        } else {
+          existingListings.unshift(newListingEntry);
+        }
+        localStorage.setItem('fastwheels_listings', JSON.stringify(existingListings));
       } catch (err) {
         console.warn('Storage write error:', err);
       }
