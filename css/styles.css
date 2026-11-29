@@ -1,0 +1,1616 @@
+/* ==========================================================================
+   FASTWHEELS - Shared Stylesheet
+   Automotive Marketplace (PakWheels Style)
+   Theme: Royal-Blue & Crimson-Red Theme
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties (Theme Variables)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette */
+  --color-primary: #0a3672;         /* Deep Royal Blue */
+  --color-primary-light: #164e96;   /* Medium Royal Blue */
+  --color-primary-dark: #072550;    /* Dark Royal Blue */
+  --color-accent: #d32f2f;          /* FastWheels Crimson Red */
+  --color-accent-hover: #b71c1c;    /* Deep Red Hover */
+  --color-accent-soft: #ffebee;     /* Soft Red Tint */
+
+  /* Neutral Shades */
+  --color-bg: #f4f6f9;              /* Page Background */
+  --color-surface: #ffffff;         /* Card & Container Background */
+  --color-text-main: #1e293b;       /* Charcoal Text */
+  --color-text-muted: #64748b;      /* Secondary Text */
+  --color-border: #e2e8f0;          /* Dividers and borders */
+  --color-border-hover: #cbd5e1;
+  --color-success: #15803d;         /* Green badge */
+
+  /* Typography */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.875rem;
+  --font-size-3xl: 2.25rem;
+
+  /* Spacing */
+  --spacing-2xs: 0.25rem;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+
+  /* Accessible Focus Ring */
+  --focus-outline: 3px solid #d32f2f;
+  --focus-outline-offset: 2px;
+  --transition-fast: 0.2s ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Styles
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text-main);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   3. Accessibility & Focus States
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 1rem;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-sm);
+  z-index: 10000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout Utilities
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+}
+
+.section {
+  padding: var(--spacing-2xl) 0;
+}
+
+.section-title-wrap {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. Unified Header Across All Pages
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: var(--shadow-md);
+  width: 100%;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem var(--spacing-md);
+  position: relative;
+}
+
+/* Brand Identity */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-accent);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.brand-name span {
+  color: #ff5252;
+}
+
+.brand-tagline {
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Desktop Navigation */
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  padding: 0.5rem 0.25rem;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffcdd2;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+.header-cta-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.btn-post-ad {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--border-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--color-accent);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-post-ad:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+/* Hamburger Toggle Button */
+.mobile-nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero & Search Section (index.html)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 70%, #0d47a1 100%);
+  color: #ffffff;
+  padding: 3.5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: rgba(211, 47, 47, 0.25);
+  border: 1px solid var(--color-accent);
+  color: #ff8a80;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  padding: 0.25rem 0.85rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-sm);
+}
+
+.hero-title {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+}
+
+.hero-subtitle {
+  font-size: var(--font-size-md);
+  color: #cbd5e1;
+}
+
+/* Search Widget Container */
+.search-widget {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-lg);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.search-tabs {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: var(--spacing-xs);
+}
+
+.search-tab-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1.2rem;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.search-tab-btn.active,
+.search-tab-btn:hover {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.search-tab-btn.active {
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.search-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) 140px;
+  gap: var(--spacing-md);
+  align-items: flex-end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  letter-spacing: 0.04em;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  background-color: #ffffff;
+  color: var(--color-text-main);
+  font-size: var(--font-size-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+}
+
+.btn-search {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  padding: 0.72rem 1.2rem;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn-search:hover {
+  background-color: var(--color-accent-hover);
+}
+
+/* --------------------------------------------------------------------------
+   7. Highlights Strip
+   -------------------------------------------------------------------------- */
+.highlights-bar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 0;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+  text-align: center;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.highlight-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.highlight-text h4 {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 2px;
+}
+
+.highlight-text p {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Categories ("Browse Used Cars by Category")
+   -------------------------------------------------------------------------- */
+.categories-desktop-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.categories-mobile-grid {
+  display: none;
+}
+
+.category-tile {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.category-tile:hover,
+.category-tile.active {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  background-color: #fff9f9;
+}
+
+.category-tile-icon {
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.category-tile-name {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.category-tile-count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. Car Cards Grid (Vehicle Listings)
+   -------------------------------------------------------------------------- */
+.cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.car-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.car-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+
+.car-card-media {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.car-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.car-card:hover .car-card-img {
+  transform: scale(1.05);
+}
+
+.car-card-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--border-radius-sm);
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+
+/* Favorite Toggle Heart */
+.btn-favorite {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 1rem;
+  line-height: 1;
+  transition: all var(--transition-fast);
+  z-index: 2;
+}
+
+.btn-favorite:hover {
+  transform: scale(1.15);
+  color: var(--color-accent);
+}
+
+.btn-favorite.active {
+  color: var(--color-accent);
+  background: #ffffff;
+  border-color: var(--color-accent);
+}
+
+.car-card-body {
+  padding: var(--spacing-md);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.car-card-title {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+  line-height: 1.3;
+}
+
+.car-card-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  margin-bottom: 0.4rem;
+}
+
+.car-card-location {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.car-card-specs {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.65rem;
+  margin-top: auto;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.car-card-spec-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.car-card-spec-item span:first-child {
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.car-card-actions {
+  padding: 0 var(--spacing-md) var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.btn-card {
+  flex: 1;
+  text-align: center;
+  padding: 0.55rem;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-card-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: 1px solid var(--color-primary);
+}
+
+.btn-card-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-card-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.btn-card-outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   10. Left Sidebar Filters (used-cars.html)
+   -------------------------------------------------------------------------- */
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-xl);
+  align-items: flex-start;
+  margin-top: 1.5rem;
+}
+
+.filters-sidebar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 80px;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-border);
+  margin-bottom: 1rem;
+}
+
+.sidebar-title {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-small-reset {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-accent);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-small-reset:hover {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+
+.filter-group {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filter-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.filter-group-title {
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-text-main);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.65rem;
+}
+
+.filter-checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-main);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  accent-color: var(--color-accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.checkbox-custom-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-count-badge {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  background: #f1f5f9;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+}
+
+.price-slider-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.price-range-slider {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.price-display-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.price-display-label strong {
+  color: var(--color-accent);
+}
+
+.mobile-filter-trigger {
+  display: none;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+  border-radius: var(--border-radius-sm);
+  width: 100%;
+  text-align: center;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   11. Car Details Page Components
+   -------------------------------------------------------------------------- */
+.car-slider-container {
+  position: relative;
+  background-color: #0f172a;
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.slider-slide-img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(10, 54, 114, 0.75);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  z-index: 5;
+}
+
+.slider-btn:hover {
+  background-color: var(--color-accent);
+}
+
+.slider-btn-prev {
+  left: 14px;
+}
+
+.slider-btn-next {
+  right: 14px;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slider-dot.active {
+  background-color: var(--color-accent);
+  width: 24px;
+  border-radius: 5px;
+}
+
+/* Seller Actions */
+.seller-action-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn-call-seller {
+  flex: 1;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  padding: 0.8rem;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-call-seller:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-send-message {
+  flex: 1;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  padding: 0.8rem;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn-send-message:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Secondary Actions: Request Inspection & Make Offer */
+.btn-request-inspection {
+  width: 100%;
+  background-color: #f8fafc;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+  margin-top: 0.75rem;
+}
+
+.btn-request-inspection:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-make-offer {
+  width: 100%;
+  background-color: #fff9f5;
+  border: 2px solid #e65100;
+  color: #c64200;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+  margin-top: 0.5rem;
+}
+
+.btn-make-offer:hover {
+  background-color: #e65100;
+  color: #ffffff;
+}
+
+/* Key Specifications Grid & Comments */
+.specs-card-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.specs-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specs-grid-table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.specs-grid-table th {
+  padding: 0.75rem 0.5rem;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-align: left;
+  font-weight: 600;
+  width: 40%;
+}
+
+.specs-grid-table td {
+  padding: 0.75rem 0.5rem;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.seller-comments-box {
+  background-color: #f8fafc;
+  border-left: 4px solid var(--color-primary);
+  padding: 1.25rem;
+  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+  margin-top: 1.5rem;
+  font-size: var(--font-size-sm);
+  line-height: 1.7;
+  color: var(--color-text-main);
+}
+
+/* 4-State Inquiry Form */
+.inquiry-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.inquiry-header-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.inquiry-state-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--border-radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge-state-empty {
+  background-color: #f1f5f9;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.badge-state-filling {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+
+.badge-state-error {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.badge-state-success {
+  background-color: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.form-input-error {
+  border-color: #dc2626 !important;
+  background-color: #fff5f5 !important;
+}
+
+.field-error-msg {
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  display: none;
+}
+
+.field-error-msg.visible {
+  display: block;
+}
+
+.inquiry-success-view {
+  display: none;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.inquiry-success-icon {
+  font-size: 3rem;
+  color: #15803d;
+  margin-bottom: 0.75rem;
+}
+
+.inquiry-success-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #15803d;
+  margin-bottom: 0.5rem;
+}
+
+.inquiry-success-text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   12. Unified Footer Across All Pages
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  margin-top: auto;
+  border-top: 4px solid var(--color-accent);
+  width: 100%;
+}
+
+.footer-top {
+  padding: var(--spacing-2xl) 0 var(--spacing-xl);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--spacing-xl);
+}
+
+.footer-brand h3 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand h3 span {
+  color: var(--color-accent);
+}
+
+.footer-brand p {
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  font-size: var(--font-size-sm);
+  color: #94a3b8;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  padding-left: 4px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.25rem 0;
+  font-size: var(--font-size-xs);
+  color: #64748b;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Mobile View Rules (max-width: 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Zero horizontal overflow */
+  body, html {
+    overflow-x: hidden !important;
+  }
+
+  /* Compact Mobile Header: Hamburger Left, Logo Center, Action Button Right */
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 0.6rem var(--spacing-md);
+  }
+
+  .mobile-nav-toggle {
+    order: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+  }
+
+  .brand {
+    order: 2;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .brand-logo-img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+
+  .header-cta-group {
+    order: 3;
+    display: flex !important;
+    margin: 0;
+  }
+
+  .btn-post-ad {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .btn-post-ad .desktop-text {
+    display: none;
+  }
+
+  /* Dropdown Navigation Menu */
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-primary-dark);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-lg);
+    padding: var(--spacing-md);
+    z-index: 9999;
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Mobile index.html Specifics
+     ------------------------------------------------------------------------ */
+  .hero-section {
+    padding: 2rem 0 2.5rem;
+  }
+
+  .hero-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  /* Stack search inputs vertically */
+  .search-widget {
+    padding: var(--spacing-md);
+  }
+
+  .search-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem;
+  }
+
+  .btn-search {
+    width: 100%;
+  }
+
+  /* 2x2 Categories Grid on Mobile */
+  .categories-desktop-row {
+    display: none !important;
+  }
+
+  .categories-mobile-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  .category-tile {
+    padding: 1rem 0.5rem;
+  }
+
+  .category-tile-icon {
+    font-size: 1.75rem;
+  }
+
+  .category-tile-name {
+    font-size: var(--font-size-sm);
+  }
+
+  /* Single Column Vertical Stack for Featured Car Cards on index.html */
+  .cars-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     Mobile pages/used-cars.html Specifics (Horizontal-Style Cards)
+     ------------------------------------------------------------------------ */
+  .catalog-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mobile-filter-trigger {
+    display: block;
+  }
+
+  .filters-sidebar {
+    display: none;
+    position: static;
+    margin-bottom: 1.5rem;
+  }
+
+  .filters-sidebar.is-visible {
+    display: block;
+  }
+
+  /* Single-column horizontal-style car cards on mobile used-cars */
+  .used-cars-page #featured-cars-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .used-cars-page .car-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch;
+    min-height: 140px;
+    border-radius: var(--border-radius-md);
+  }
+
+  .used-cars-page .car-card-media {
+    flex: 0 0 125px !important;
+    width: 125px !important;
+    height: auto !important;
+    min-height: 100%;
+  }
+
+  .used-cars-page .car-card-body {
+    padding: 0.65rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .used-cars-page .car-card-title {
+    font-size: 0.9rem;
+    line-height: 1.25;
+    margin-bottom: 0.2rem;
+  }
+
+  .used-cars-page .car-card-price {
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .used-cars-page .car-card-location {
+    font-size: 0.72rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .used-cars-page .car-card-specs {
+    font-size: 0.68rem;
+    padding-top: 0.3rem;
+  }
+
+  .used-cars-page .car-card-actions {
+    padding: 0 0.65rem 0.65rem 0;
+  }
+
+  .used-cars-page .btn-card {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     Mobile pages/car-details.html Specifics (Ordered Stack)
+     Order:
+     1. image carousel with dots/arrows
+     2. car title & PKR price
+     3. Call Seller (red) and Message (blue) buttons side by side
+     4. Key Information grid (Reg Year, Mileage, Fuel, Engine)
+     5. Seller Comments box
+     6. Request Inspection button
+     7. Make Offer button
+     8. 4-State Inquiry / Message Form
+     ------------------------------------------------------------------------ */
+  .details-page-layout {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .details-item-slider {
+    order: 1 !important;
+    width: 100%;
+  }
+
+  .slider-slide-img {
+    height: 260px !important;
+  }
+
+  .details-item-price-card {
+    order: 2 !important;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .details-item-call-msg-buttons {
+    order: 3 !important;
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .seller-action-group {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.5rem !important;
+    width: 100%;
+  }
+
+  .btn-call-seller, .btn-send-message {
+    flex: 1 1 50% !important;
+    font-size: 0.85rem !important;
+    padding: 0.75rem 0.5rem !important;
+  }
+
+  .details-item-specs-grid {
+    order: 4 !important;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .details-item-seller-comments {
+    order: 5 !important;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .details-item-request-inspection {
+    order: 6 !important;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .details-item-make-offer {
+    order: 7 !important;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .details-item-inquiry-section {
+    order: 8 !important;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  /* Clean stacked mobile footer */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

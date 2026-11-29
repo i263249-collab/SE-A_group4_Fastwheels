@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vehicle details, technical specifications, and seller inquiry on FastWheels. Pure HTML5, CSS3, and vanilla JS.">
+  <title>Vehicle Details &amp; Specifications | FastWheels</title>
+
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpeg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Unified Semantic Header Across All Pages -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+
+      <!-- Mobile Hamburger Toggle (<768px: Left via CSS order: 1) -->
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+      </button>
+
+      <!-- FastWheels Brand Identity (Left on Desktop, Center on Mobile) -->
+      <a href="../index.html" class="brand" aria-label="FastWheels Home">
+        <img src="../images/logo.jpeg" alt="FastWheels Official Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-name">Fast<span>Wheels</span></span>
+          <span class="brand-tagline">Drive Your Passion</span>
+        </div>
+      </a>
+
+      <!-- Clean Semantic Navigation Links -->
+      <nav id="primary-navigation" class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="used-cars.html" class="nav-link">Featured Inventory</a></li>
+          <li><a href="car-details.html" class="nav-link active" aria-current="page">Car Details</a></li>
+          <li><a href="post-ad.html" class="nav-link">Sell Your Car</a></li>
+          <li><a href="../index.html#about-section" class="nav-link">About Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Button in Header (Right on Desktop & Mobile) -->
+      <div class="header-cta-group">
+        <a href="post-ad.html" class="btn-post-ad">
+          <span>+</span> <span class="desktop-text">Post an </span>Ad
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Semantic Main Content -->
+  <main id="main-content" class="container section" style="padding-top: 1.5rem;">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumbs" style="font-size: 0.85rem; margin-bottom: 1.25rem; color: var(--color-text-muted);">
+      <a href="../index.html" style="color: var(--color-primary); font-weight: 600;">Home</a> &gt; 
+      <a href="used-cars.html" style="color: var(--color-primary); font-weight: 600;">Used Cars</a> &gt; 
+      <span id="breadcrumb-car-title" style="color: var(--color-text-main); font-weight: 600;">2023 Audi e-tron GT Quattro</span>
+    </nav>
+
+    <!-- Details Page Layout (Desktop: 2 Columns | Mobile: Cleanly Ordered 1-8 Stack) -->
+    <div class="details-page-layout" style="display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--spacing-xl); align-items: flex-start;">
+
+      <!-- ===================================================================
+           LEFT COLUMN CONTAINER (Desktop: Media, Key Specs, Seller Comments)
+           =================================================================== -->
+      <div style="display: flex; flex-direction: column;">
+
+        <!-- ITEM 1: Image Carousel with Dots & Arrows (Mobile Order: 1) -->
+        <div class="details-item-slider car-slider-container" role="region" aria-label="Vehicle Photo Gallery Slider">
+          <!-- Slide Image -->
+          <img id="slider-current-img" src="../images/audi.webp" alt="Audi e-tron GT Quattro" class="slider-slide-img">
+
+          <!-- Previous Button (<) -->
+          <button type="button" class="slider-btn slider-btn-prev" onclick="handleSliderNav(-1)" aria-label="Previous photo">
+            &#10094;
+          </button>
+
+          <!-- Next Button (>) -->
+          <button type="button" class="slider-btn slider-btn-next" onclick="handleSliderNav(1)" aria-label="Next photo">
+            &#10095;
+          </button>
+
+          <!-- Indicator Dots (• • •) -->
+          <div class="slider-dots" id="slider-dots-container" role="tablist" aria-label="Slide indicators">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- ITEM 4: Key Information Grid (Mobile Order: 4) -->
+        <article class="details-item-specs-grid specs-card-box">
+          <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.75rem; border-bottom: 2px solid var(--color-border); padding-bottom: 0.5rem;">
+            Key Information
+          </h2>
+
+          <table class="specs-grid-table" aria-label="Vehicle Technical Specifications">
+            <tbody>
+              <tr>
+                <th scope="row">Registered Year</th>
+                <td id="spec-year">2023</td>
+              </tr>
+              <tr>
+                <th scope="row">Mileage</th>
+                <td id="spec-mileage">12,500 km</td>
+              </tr>
+              <tr>
+                <th scope="row">Fuel Type</th>
+                <td id="spec-fuel">Electric</td>
+              </tr>
+              <tr>
+                <th scope="row">Engine</th>
+                <td id="spec-engine">93.4 kWh Dual Permanent Magnet Electric Motors (523 bhp)</td>
+              </tr>
+              <tr>
+                <th scope="row">Transmission</th>
+                <td id="spec-transmission">Automatic (2-Speed Rear / 1-Speed Front)</td>
+              </tr>
+              <tr>
+                <th scope="row">Color</th>
+                <td id="spec-color">Daytona Gray Pearl</td>
+              </tr>
+              <tr>
+                <th scope="row">Assembly</th>
+                <td id="spec-assembly">Imported (Germany)</td>
+              </tr>
+              <tr>
+                <th scope="row">Inspection Score</th>
+                <td style="color: var(--color-success); font-weight: 800;">9.9 / 10 &bull; FastWheels Certified</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- ITEM 5: Seller Comments Box (Mobile Order: 5) -->
+        <article class="details-item-seller-comments seller-comments-box">
+          <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">
+            Seller Comments
+          </h3>
+          <p id="seller-comments-text">
+            First owner driven vehicle imported through authorized Audi Pakistan channel. Complete 100% genuine bumper-to-bumper original paint, ceramic coated from day one. Full FastWheels 200+ point inspection report with 9.9/10 score. Biometric transfer on spot.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- ===================================================================
+           RIGHT COLUMN CONTAINER (Desktop: Price, Action Buttons, Inspection, Offer, Inquiry)
+           =================================================================== -->
+      <aside style="display: flex; flex-direction: column;">
+
+        <!-- ITEM 2: Car Title & PKR Price Card (Mobile Order: 2) -->
+        <div class="details-item-price-card" style="background-color: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--border-radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+          <span class="top-bar-badge" style="background-color: var(--color-accent); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-block; margin-bottom: 0.5rem;">
+            FastWheels Certified
+          </span>
+          
+          <!-- Car Title -->
+          <h1 id="car-title-heading" style="font-size: 1.6rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.25rem; line-height: 1.25;">
+            2023 Audi e-tron GT Quattro
+          </h1>
+
+          <!-- Location & Condition -->
+          <div style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+            📍 <span id="car-city-text">Lahore</span> &bull; <span id="car-condition-text">Used</span> &bull; Verified Documents
+          </div>
+
+          <!-- PKR Price (NO "$" anywhere) -->
+          <div id="car-price-display" style="font-size: 2rem; font-weight: 900; color: var(--color-accent); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); padding: 0.75rem 0; margin-bottom: 1rem;">
+            PKR 4.85 Crore
+          </div>
+
+          <!-- Seller Info Summary -->
+          <div style="font-size: 0.85rem; color: var(--color-text-main); margin-bottom: 0.75rem;">
+            <div>Seller: <strong id="seller-name-text">Malik Zulfiqar Autos</strong></div>
+            <div style="font-size: 0.75rem; color: var(--color-text-muted);">Member since 2021 &bull; 100% Response Rate</div>
+          </div>
+        </div>
+
+        <!-- ITEM 3: Call Seller (Red) and Message (Blue) Buttons Side by Side (Mobile Order: 3) -->
+        <div class="details-item-call-msg-buttons seller-action-group">
+          <!-- Button 1: Call Seller (Red) -->
+          <button type="button" class="btn-call-seller" id="btn-reveal-phone" onclick="revealSellerPhone()" aria-expanded="false">
+            <span>📞</span> <span id="phone-button-text">Call Seller</span>
+          </button>
+
+          <!-- Button 2: Message (Blue) -->
+          <button type="button" class="btn-send-message" onclick="focusInquiryForm()">
+            <span>✉️</span> <span>Message</span>
+          </button>
+        </div>
+
+        <!-- ITEM 6: Request Inspection Button (Mobile Order: 6) -->
+        <div class="details-item-request-inspection">
+          <button type="button" class="btn-request-inspection" onclick="handleInspectionRequest()">
+            <span>🔍</span> Request FastWheels 200+ Inspection
+          </button>
+        </div>
+
+        <!-- ITEM 7: Make Offer Button (Mobile Order: 7) -->
+        <div class="details-item-make-offer">
+          <button type="button" class="btn-make-offer" onclick="handleMakeOffer()">
+            <span>🤝</span> Make an Offer
+          </button>
+        </div>
+
+        <!-- ===================================================================
+             ITEM 8: 4-STATE INQUIRY / MESSAGE FORM (Mobile Order: 8)
+             State 1: Empty (Ready)
+             State 2: Filling (In Progress)
+             State 3: Error (Validation Failed)
+             State 4: Inquiry Sent Successfully!
+             =================================================================== -->
+        <section class="details-item-inquiry-section inquiry-card" id="inquiry-section" aria-labelledby="inquiry-form-title">
+          
+          <!-- State Indicator Header -->
+          <div class="inquiry-header-status">
+            <h2 id="inquiry-form-title" style="font-size: 1.15rem; font-weight: 700; color: var(--color-primary); margin: 0;">
+              Send Message / Inquiry
+            </h2>
+            
+            <!-- State Badge Visual Indicator -->
+            <span class="inquiry-state-badge badge-state-empty" id="inquiry-state-badge">
+              State 1: Empty
+            </span>
+          </div>
+
+          <!-- Helper Note -->
+          <p style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+            Submit your contact details and questions directly to the verified seller.
+          </p>
+
+          <!-- The Interactive Form (States 1, 2, 3) -->
+          <form id="vehicle-inquiry-form" novalidate onsubmit="handleInquirySubmit(event)">
+            
+            <!-- Full Name Field -->
+            <div class="form-group" style="margin-bottom: 0.75rem;">
+              <label for="inquiry-name" style="font-size: 0.8rem; font-weight: 700;">Full Name <span style="color: var(--color-accent);">*</span></label>
+              <input type="text" id="inquiry-name" class="form-control" placeholder="e.g. Muhammad Ali" oninput="handleInquiryInput()">
+              <span class="field-error-msg" id="error-name">Please enter your full name.</span>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group" style="margin-bottom: 0.75rem;">
+              <label for="inquiry-email" style="font-size: 0.8rem; font-weight: 700;">Email Address <span style="color: var(--color-accent);">*</span></label>
+              <input type="email" id="inquiry-email" class="form-control" placeholder="e.g. ali@example.com" oninput="handleInquiryInput()">
+              <span class="field-error-msg" id="error-email">Please provide a valid email address.</span>
+            </div>
+
+            <!-- Mobile Phone Field -->
+            <div class="form-group" style="margin-bottom: 0.75rem;">
+              <label for="inquiry-phone" style="font-size: 0.8rem; font-weight: 700;">Phone / WhatsApp <span style="color: var(--color-accent);">*</span></label>
+              <input type="tel" id="inquiry-phone" class="form-control" placeholder="e.g. 03001234567 (11 digits)" oninput="handleInquiryInput()">
+              <span class="field-error-msg" id="error-phone">Please enter an 11-digit Pakistani phone number.</span>
+            </div>
+
+            <!-- Message Field -->
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label for="inquiry-message" style="font-size: 0.8rem; font-weight: 700;">Message <span style="color: var(--color-accent);">*</span></label>
+              <textarea id="inquiry-message" rows="3" class="form-control" placeholder="I am interested in this car. Is the price negotiable? When can I inspect the vehicle?" oninput="handleInquiryInput()"></textarea>
+              <span class="field-error-msg" id="error-message">Please type your inquiry message.</span>
+            </div>
+
+            <!-- Form Actions (Submit & Small Reset) -->
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <button type="submit" class="btn-search" style="flex: 1; padding: 0.75rem;" id="btn-submit-inquiry">
+                Submit Inquiry
+              </button>
+
+              <button type="button" class="btn-small-reset" style="padding: 0.75rem 0.85rem;" onclick="resetInquiryForm()" title="Reset form fields">
+                Reset
+              </button>
+            </div>
+
+          </form>
+
+          <!-- State 4 View: "Inquiry Sent Successfully!" (Rendered on valid submit) -->
+          <div class="inquiry-success-view" id="inquiry-success-container">
+            <div class="inquiry-success-icon" aria-hidden="true">✓</div>
+            <h3 class="inquiry-success-title">Inquiry Sent Successfully!</h3>
+            <p class="inquiry-success-text">
+              Your inquiry has been delivered to <strong id="success-seller-name">Malik Zulfiqar Autos</strong>. The seller will contact you via Phone/WhatsApp shortly.
+              <br><br>
+              <strong>Inquiry Reference:</strong> <span id="success-ref-id" style="color: var(--color-primary); font-family: monospace;">#FW-78421</span>
+            </p>
+            <button type="button" class="btn-search" onclick="resetInquiryForm()" style="padding: 0.6rem 1.5rem; display: inline-flex; width: auto; margin: 0 auto;">
+              Send Another Inquiry
+            </button>
+          </div>
+
+        </section>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Unified Semantic Footer Across All Pages -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <h3>Fast<span>Wheels</span></h3>
+          <p>FastWheels is Pakistan's premier automotive technology marketplace, modeled with high performance, semantic HTML5, pure CSS3, and vanilla JavaScript.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Explore Cars</h4>
+          <ul class="footer-links">
+            <li><a href="used-cars.html">Used Cars for Sale</a></li>
+            <li><a href="car-details.html">Car Details &amp; Specs</a></li>
+            <li><a href="post-ad.html">Post Vehicle Ad</a></li>
+            <li><a href="../index.html#featured-vehicles">Featured Cars</a></li>
+          </ul>
+        </div>
+
+        <!-- Major Cities -->
+        <div class="footer-col">
+          <h4>Cars by City</h4>
+          <ul class="footer-links">
+            <li><a href="used-cars.html?city=Lahore">Cars in Lahore</a></li>
+            <li><a href="used-cars.html?city=Karachi">Cars in Karachi</a></li>
+            <li><a href="used-cars.html?city=Islamabad">Cars in Islamabad</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html#about-section">About FastWheels</a></li>
+            <li><a href="../docs/README.md">Developer Guide</a></li>
+            <li><a href="../docs/ai-logs/26i-3249/README.md">Session Logs</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>
+          &copy; 2026 FastWheels Pakistan. All rights reserved.
+        </div>
+        <div>
+          Helpline: 042-111-WHEELS (94335) &bull; Mon - Sat: 9:00 AM - 8:00 PM
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Vanilla JavaScript -->
+  <script src="../js/main.js"></script>
+
+  <!-- Car Details Page Controller (Image Slider, Phone Reveal, Actions & 4-State Inquiry Form) -->
+  <script>
+    /**
+     * FASTWHEELS CAR DETAILS CONTROLLER
+     * Implements Slider, Phone Reveal, Inspection, Offer, and 4-State Inquiry Form via clean Vanilla JS.
+     */
+    'use strict';
+
+    let currentCar = null;
+    let activeSlideIndex = 0;
+    let slideImages = [];
+    let isPhoneRevealed = false;
+    let currentInquiryState = 1;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const requestedId = urlParams.get('id') || 'fw-001';
+
+      if (window.FastWheels && window.FastWheels.inventory) {
+        currentCar = window.FastWheels.inventory.find(c => c.id === requestedId) || window.FastWheels.inventory[0];
+      }
+
+      if (currentCar) {
+        loadCarData(currentCar);
+      }
+    });
+
+    function loadCarData(car) {
+      const fullTitle = `${car.year} ${car.make} ${car.model}`;
+      document.title = `${fullTitle} | FastWheels Pakistan`;
+      document.getElementById('breadcrumb-car-title').textContent = fullTitle;
+      document.getElementById('car-title-heading').textContent = fullTitle;
+
+      document.getElementById('car-price-display').textContent = car.priceDisplay;
+      document.getElementById('car-city-text').textContent = car.city;
+      document.getElementById('car-condition-text').textContent = car.condition;
+
+      // Key Information specs
+      document.getElementById('spec-year').textContent = car.year;
+      document.getElementById('spec-mileage').textContent = car.mileage || 'Low Mileage';
+      document.getElementById('spec-fuel').textContent = car.fuel || 'Petrol';
+      document.getElementById('spec-engine').textContent = car.engine || 'High Performance Engine';
+      document.getElementById('spec-transmission').textContent = car.transmission || 'Automatic';
+      document.getElementById('spec-color').textContent = car.color || 'Original Paint';
+      document.getElementById('spec-assembly').textContent = car.assembly || 'Imported';
+
+      document.getElementById('seller-name-text').textContent = car.sellerName || 'Verified FastWheels Dealer';
+      document.getElementById('seller-comments-text').textContent = car.sellerComments || 'Verified vehicle in immaculate condition with genuine mileage.';
+
+      slideImages = car.sliderImages && car.sliderImages.length ? car.sliderImages : [car.image];
+      activeSlideIndex = 0;
+      initSliderUI();
+    }
+
+    /* Slider logic */
+    function initSliderUI() {
+      const imgEl = document.getElementById('slider-current-img');
+      const dotsContainer = document.getElementById('slider-dots-container');
+
+      if (imgEl && slideImages.length) {
+        imgEl.src = `../${slideImages[activeSlideIndex]}`;
+        imgEl.alt = `${currentCar.make} ${currentCar.model} - View ${activeSlideIndex + 1}`;
+      }
+
+      if (dotsContainer) {
+        dotsContainer.innerHTML = slideImages.map((_, idx) => `
+          <button type="button" class="slider-dot ${idx === activeSlideIndex ? 'active' : ''}" 
+                  onclick="goToSlide(${idx})" 
+                  aria-label="View photo slide ${idx + 1}" 
+                  aria-selected="${idx === activeSlideIndex}">
+          </button>
+        `).join('');
+      }
+    }
+
+    function handleSliderNav(direction) {
+      if (!slideImages.length) return;
+      activeSlideIndex += direction;
+      if (activeSlideIndex < 0) {
+        activeSlideIndex = slideImages.length - 1;
+      } else if (activeSlideIndex >= slideImages.length) {
+        activeSlideIndex = 0;
+      }
+      updateSlideDisplay();
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < slideImages.length) {
+        activeSlideIndex = index;
+        updateSlideDisplay();
+      }
+    }
+
+    function updateSlideDisplay() {
+      const imgEl = document.getElementById('slider-current-img');
+      if (imgEl) {
+        imgEl.style.opacity = '0.4';
+        setTimeout(() => {
+          imgEl.src = `../${slideImages[activeSlideIndex]}`;
+          imgEl.style.opacity = '1';
+        }, 120);
+      }
+
+      const dots = document.querySelectorAll('.slider-dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeSlideIndex);
+        dot.setAttribute('aria-selected', String(idx === activeSlideIndex));
+      });
+    }
+
+    /* Seller Action Handlers */
+    function revealSellerPhone() {
+      const textSpan = document.getElementById('phone-button-text');
+      const btn = document.getElementById('btn-reveal-phone');
+
+      if (!isPhoneRevealed && currentCar) {
+        isPhoneRevealed = true;
+        textSpan.textContent = currentCar.sellerPhone;
+        btn.setAttribute('aria-expanded', 'true');
+      } else if (currentCar) {
+        window.location.href = `tel:${currentCar.sellerPhone}`;
+      }
+    }
+
+    function focusInquiryForm() {
+      const formSection = document.getElementById('inquiry-section');
+      const firstInput = document.getElementById('inquiry-name');
+      if (formSection) {
+        formSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (firstInput) {
+        setTimeout(() => firstInput.focus(), 300);
+      }
+    }
+
+    function handleInspectionRequest() {
+      if (!currentCar) return;
+      alert(`FastWheels Inspection Desk:\nBooking 200+ Point Inspection for ${currentCar.year} ${currentCar.make} ${carTitleSummary()}.\nOur certified mechanic will contact the seller in ${currentCar.city}.`);
+    }
+
+    function handleMakeOffer() {
+      if (!currentCar) return;
+      const offer = prompt(`Enter your offer price in PKR for ${currentCar.make} ${currentCar.model} (Listed: ${currentCar.priceDisplay}):`, currentCar.pricePKR);
+      if (offer) {
+        alert(`Offer of PKR ${Number(offer).toLocaleString('en-PK')} submitted to ${currentCar.sellerName}. You will receive an SMS response.`);
+      }
+    }
+
+    function carTitleSummary() {
+      return currentCar ? `${currentCar.make} ${currentCar.model}` : 'Vehicle';
+    }
+
+    /* 4-State Inquiry Form Engine */
+    function setInquiryState(stateNum) {
+      currentInquiryState = stateNum;
+      const badge = document.getElementById('inquiry-state-badge');
+      const formEl = document.getElementById('vehicle-inquiry-form');
+      const successEl = document.getElementById('inquiry-success-container');
+
+      if (!badge) return;
+
+      badge.className = 'inquiry-state-badge';
+
+      if (stateNum === 1) {
+        badge.classList.add('badge-state-empty');
+        badge.textContent = 'State 1: Empty';
+        formEl.style.display = 'block';
+        successEl.style.display = 'none';
+        clearAllFormErrors();
+      } else if (stateNum === 2) {
+        badge.classList.add('badge-state-filling');
+        badge.textContent = 'State 2: Filling';
+        formEl.style.display = 'block';
+        successEl.style.display = 'none';
+      } else if (stateNum === 3) {
+        badge.classList.add('badge-state-error');
+        badge.textContent = 'State 3: Error';
+        formEl.style.display = 'block';
+        successEl.style.display = 'none';
+      } else if (stateNum === 4) {
+        badge.classList.add('badge-state-success');
+        badge.textContent = 'State 4: Sent';
+        formEl.style.display = 'none';
+        successEl.style.display = 'block';
+
+        const refId = `#FW-${Math.floor(10000 + Math.random() * 90000)}`;
+        document.getElementById('success-ref-id').textContent = refId;
+        if (currentCar) {
+          document.getElementById('success-seller-name').textContent = currentCar.sellerName;
+        }
+      }
+    }
+
+    function handleInquiryInput() {
+      if (currentInquiryState !== 4) {
+        const nameVal = document.getElementById('inquiry-name').value.trim();
+        const emailVal = document.getElementById('inquiry-email').value.trim();
+        const phoneVal = document.getElementById('inquiry-phone').value.trim();
+        const msgVal = document.getElementById('inquiry-message').value.trim();
+
+        if (nameVal || emailVal || phoneVal || msgVal) {
+          setInquiryState(2);
+        } else {
+          setInquiryState(1);
+        }
+      }
+    }
+
+    function handleInquirySubmit(event) {
+      if (event) event.preventDefault();
+
+      clearAllFormErrors();
+
+      const nameInput = document.getElementById('inquiry-name');
+      const emailInput = document.getElementById('inquiry-email');
+      const phoneInput = document.getElementById('inquiry-phone');
+      const msgInput = document.getElementById('inquiry-message');
+
+      let hasError = false;
+
+      if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
+        showFieldError('inquiry-name', 'error-name');
+        hasError = true;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailInput.value.trim())) {
+        showFieldError('inquiry-email', 'error-email');
+        hasError = true;
+      }
+
+      const digitsOnly = phoneInput.value.replace(/\D/g, '');
+      if (digitsOnly.length < 11) {
+        showFieldError('inquiry-phone', 'error-phone');
+        hasError = true;
+      }
+
+      if (!msgInput.value.trim() || msgInput.value.trim().length < 5) {
+        showFieldError('inquiry-message', 'error-message');
+        hasError = true;
+      }
+
+      if (hasError) {
+        setInquiryState(3);
+      } else {
+        setInquiryState(4);
+      }
+    }
+
+    function showFieldError(inputId, errorMsgId) {
+      const input = document.getElementById(inputId);
+      const msg = document.getElementById(errorMsgId);
+      if (input) input.classList.add('form-input-error');
+      if (msg) msg.classList.add('visible');
+    }
+
+    function clearAllFormErrors() {
+      const inputs = ['inquiry-name', 'inquiry-email', 'inquiry-phone', 'inquiry-message'];
+      inputs.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('form-input-error');
+      });
+      const msgs = ['error-name', 'error-email', 'error-phone', 'error-message'];
+      msgs.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('visible');
+      });
+    }
+
+    function resetInquiryForm() {
+      const form = document.getElementById('vehicle-inquiry-form');
+      if (form) form.reset();
+      clearAllFormErrors();
+      setInquiryState(1);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FastWheels - Pakistan's leading automotive marketplace for buying and selling certified new and used cars with transparent pricing.">
+  <meta name="keywords" content="FastWheels, used cars Pakistan, buy cars Lahore Karachi Islamabad, electric cars Pakistan, verified car prices">
+  <title>FastWheels | Pakistan's Premier Automotive Marketplace</title>
+
+  <!-- Shared CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
+</head>
+<body>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Unified Semantic Header Across All Pages -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+
+      <!-- Mobile Hamburger Toggle (Left on Mobile <768px via CSS order: 1) -->
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+      </button>
+
+      <!-- FastWheels Brand Identity (Left on Desktop, Centered on Mobile <768px) -->
+      <a href="index.html" class="brand" aria-label="FastWheels Home">
+        <img src="images/logo.jpeg" alt="FastWheels Official Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-name">Fast<span>Wheels</span></span>
+          <span class="brand-tagline">Drive Your Passion</span>
+        </div>
+      </a>
+
+      <!-- Desktop Main Navigation -->
+      <nav id="primary-navigation" class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="pages/used-cars.html" class="nav-link">Featured Inventory</a></li>
+          <li><a href="pages/car-details.html" class="nav-link">Car Details</a></li>
+          <li><a href="pages/post-ad.html" class="nav-link">Sell Your Car</a></li>
+          <li><a href="#about-section" class="nav-link">About Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Button in Header (Right on Desktop & Mobile) -->
+      <div class="header-cta-group">
+        <a href="pages/post-ad.html" class="btn-post-ad">
+          <span>+</span> <span class="desktop-text">Post an </span>Ad
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Semantic Main Content -->
+  <main id="main-content">
+
+    <!-- Hero & Search Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-badge">Pakistan's #1 Car Portal</span>
+          <h1 id="hero-heading" class="hero-title">Find Used &amp; New Cars in Pakistan</h1>
+          <p class="hero-subtitle">Search over 250,000 verified cars, compare genuine market prices, and connect directly with trusted owners.</p>
+        </div>
+
+        <!-- Hero Quick Search Widget -->
+        <div class="search-widget" role="search" aria-label="Car Search Widget">
+          <div class="search-tabs" role="tablist" aria-label="Vehicle Condition Tabs">
+            <button type="button" class="search-tab-btn active" role="tab" aria-selected="true" data-tab="All">All Vehicles</button>
+            <button type="button" class="search-tab-btn" role="tab" aria-selected="false" data-tab="Used">Used Cars</button>
+            <button type="button" class="search-tab-btn" role="tab" aria-selected="false" data-tab="New">New Cars</button>
+          </div>
+
+          <!-- Responsive Search Form: Desktop Grid / Mobile Stack -->
+          <form id="fastwheels-search-form" class="search-form-grid" action="pages/used-cars.html" method="GET">
+            
+            <!-- Make / Keyword input (Stacked on Mobile as "Search Cars...") -->
+            <div class="form-group">
+              <label for="search-make">Make / Manufacturer</label>
+              <select id="search-make" class="form-control" name="make">
+                <option value="All">All Makes</option>
+                <option value="Toyota">Toyota</option>
+                <option value="Honda">Honda</option>
+                <option value="Suzuki">Suzuki</option>
+                <option value="Audi">Audi</option>
+                <option value="Porsche">Porsche</option>
+                <option value="Tesla">Tesla</option>
+                <option value="Koenigsegg">Koenigsegg</option>
+              </select>
+            </div>
+
+            <!-- City input (Select City) -->
+            <div class="form-group">
+              <label for="search-city">City</label>
+              <select id="search-city" class="form-control" name="city">
+                <option value="All">All Cities (Pakistan)</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Islamabad">Islamabad</option>
+              </select>
+            </div>
+
+            <!-- Max Budget (Desktop & Mobile) -->
+            <div class="form-group">
+              <label for="search-budget">Max Budget</label>
+              <select id="search-budget" class="form-control" name="budget">
+                <option value="">Any Budget</option>
+                <option value="5000000">Under PKR 50 Lacs</option>
+                <option value="10000000">Under PKR 1.0 Crore</option>
+                <option value="50000000">Under PKR 5.0 Crore</option>
+                <option value="100000000">Under PKR 10.0 Crore</option>
+              </select>
+            </div>
+
+            <input type="hidden" id="search-condition" value="All">
+
+            <!-- Search Action Button -->
+            <div class="form-group">
+              <button type="submit" class="btn-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Search Cars</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Highlights Strip -->
+    <section class="highlights-bar" aria-label="FastWheels Service Highlights">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">✓</div>
+          <div class="highlight-text">
+            <h4>200+ Point Inspection</h4>
+            <p>Every certified car thoroughly vetted</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">★</div>
+          <div class="highlight-text">
+            <h4>Verified Sellers Only</h4>
+            <p>Direct communication with genuine owners</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">⚡</div>
+          <div class="highlight-text">
+            <h4>Free Ad Posting</h4>
+            <p>Reach over 5 Million Pakistani buyers</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-icon" aria-hidden="true">🛡️</div>
+          <div class="highlight-text">
+            <h4>SafePay Protection</h4>
+            <p>Secure financial transfer assurance</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section (Desktop: 4-Card Row [SUV, Sedan, Hatchback, Bike] | Mobile: 2x2 Grid [Used Cars, New Cars, Bikes, Auto Parts]) -->
+    <section class="section container" aria-labelledby="categories-heading" style="padding-bottom: 1.5rem;">
+      <div class="section-title-wrap">
+        <h2 id="categories-heading" class="section-title">Browse Used Cars by Category</h2>
+        <p class="section-subtitle">Select from popular vehicle categories in Pakistan's automotive market</p>
+      </div>
+
+      <!-- Desktop View: 4-Card Row (SUV, Sedan, Hatchback, Bike) -->
+      <div class="categories-desktop-row" role="region" aria-label="Desktop Vehicle Categories">
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse SUVs">
+          <div class="category-tile-icon" aria-hidden="true">🚙</div>
+          <div class="category-tile-name">SUV</div>
+          <div class="category-tile-count">9,410 Ads</div>
+        </a>
+
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse Sedans">
+          <div class="category-tile-icon" aria-hidden="true">🚗</div>
+          <div class="category-tile-name">Sedan</div>
+          <div class="category-tile-count">14,230 Ads</div>
+        </a>
+
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse Hatchbacks">
+          <div class="category-tile-icon" aria-hidden="true">🚘</div>
+          <div class="category-tile-name">Hatchback</div>
+          <div class="category-tile-count">8,500 Ads</div>
+        </a>
+
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse Bikes">
+          <div class="category-tile-icon" aria-hidden="true">🏍️</div>
+          <div class="category-tile-name">Bike</div>
+          <div class="category-tile-count">5,120 Ads</div>
+        </a>
+      </div>
+
+      <!-- Mobile View: 2x2 Grid (Used Cars, New Cars, Bikes, Auto Parts) -->
+      <div class="categories-mobile-grid" role="region" aria-label="Mobile Vehicle Categories">
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse Used Cars">
+          <div class="category-tile-icon" aria-hidden="true">🚗</div>
+          <div class="category-tile-name">Used Cars</div>
+          <div class="category-tile-count">Verified Ads</div>
+        </a>
+
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse New Cars">
+          <div class="category-tile-icon" aria-hidden="true">✨</div>
+          <div class="category-tile-name">New Cars</div>
+          <div class="category-tile-count">Zero Meter</div>
+        </a>
+
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse Bikes">
+          <div class="category-tile-icon" aria-hidden="true">🏍️</div>
+          <div class="category-tile-name">Bikes</div>
+          <div class="category-tile-count">Two-Wheelers</div>
+        </a>
+
+        <a href="pages/used-cars.html" class="category-tile" aria-label="Browse Auto Parts">
+          <div class="category-tile-icon" aria-hidden="true">🔧</div>
+          <div class="category-tile-name">Auto Parts</div>
+          <div class="category-tile-count">Store Items</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Used Cars Section (Neatly Below Hero & Categories) -->
+    <section id="featured-vehicles" class="section container" aria-labelledby="featured-heading" style="padding-top: 1rem;">
+      <div class="section-title-wrap">
+        <h2 id="featured-heading" class="section-title">Featured Used Cars</h2>
+        <p class="section-subtitle">Real verified Pakistani listings with physical inspection certification (Prices in PKR)</p>
+      </div>
+
+      <!-- Single-Column on Mobile, Multi-Column Grid on Desktop -->
+      <div id="featured-cars-container" class="cars-grid">
+        <!-- Rendered dynamically by js/main.js and populated with fallback markup below -->
+        
+        <article class="car-card" data-id="fw-001">
+          <div class="car-card-media">
+            <img src="images/audi.webp" alt="Audi e-tron GT Quattro" class="car-card-img" loading="lazy">
+            <span class="car-card-tag">Verified</span>
+            <button type="button" class="btn-favorite" onclick="window.FastWheels.toggleCarFavorite('fw-001', event)" aria-label="Add to favorites">♡</button>
+          </div>
+          <div class="car-card-body">
+            <h3 class="car-card-title">2023 Audi e-tron GT Quattro</h3>
+            <div class="car-card-price">PKR 4.85 Crore</div>
+            <div class="car-card-location"><span>📍</span> Lahore &bull; Used &bull; Sedan</div>
+            <div class="car-card-specs">
+              <div class="car-card-spec-item">
+                <span>12,500 km</span>
+                <span>Mileage</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Electric</span>
+                <span>Fuel</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Automatic</span>
+                <span>Gear</span>
+              </div>
+            </div>
+          </div>
+          <div class="car-card-actions">
+            <a href="pages/car-details.html?id=fw-001" class="btn-card btn-card-primary">View Details</a>
+          </div>
+        </article>
+
+        <article class="car-card" data-id="fw-002">
+          <div class="car-card-media">
+            <img src="images/bentley.webp" alt="Toyota Land Cruiser ZX V8" class="car-card-img" loading="lazy">
+            <span class="car-card-tag">Inspected</span>
+            <button type="button" class="btn-favorite" onclick="window.FastWheels.toggleCarFavorite('fw-002', event)" aria-label="Add to favorites">♡</button>
+          </div>
+          <div class="car-card-body">
+            <h3 class="car-card-title">2020 Toyota Land Cruiser ZX V8</h3>
+            <div class="car-card-price">PKR 4.95 Crore</div>
+            <div class="car-card-location"><span>📍</span> Islamabad &bull; Used &bull; SUV</div>
+            <div class="car-card-specs">
+              <div class="car-card-spec-item">
+                <span>38,000 km</span>
+                <span>Mileage</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Petrol</span>
+                <span>Fuel</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Automatic</span>
+                <span>Gear</span>
+              </div>
+            </div>
+          </div>
+          <div class="car-card-actions">
+            <a href="pages/car-details.html?id=fw-002" class="btn-card btn-card-primary">View Details</a>
+          </div>
+        </article>
+
+        <article class="car-card" data-id="fw-003">
+          <div class="car-card-media">
+            <img src="images/peugeot.webp" alt="Honda Civic RS Turbo" class="car-card-img" loading="lazy">
+            <span class="car-card-tag">Certified</span>
+            <button type="button" class="btn-favorite" onclick="window.FastWheels.toggleCarFavorite('fw-003', event)" aria-label="Add to favorites">♡</button>
+          </div>
+          <div class="car-card-body">
+            <h3 class="car-card-title">2023 Honda Civic RS Turbo</h3>
+            <div class="car-card-price">PKR 92.5 Lacs</div>
+            <div class="car-card-location"><span>📍</span> Lahore &bull; Used &bull; Sedan</div>
+            <div class="car-card-specs">
+              <div class="car-card-spec-item">
+                <span>14,000 km</span>
+                <span>Mileage</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Petrol</span>
+                <span>Fuel</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>M-CVT</span>
+                <span>Gear</span>
+              </div>
+            </div>
+          </div>
+          <div class="car-card-actions">
+            <a href="pages/car-details.html?id=fw-003" class="btn-card btn-card-primary">View Details</a>
+          </div>
+        </article>
+
+        <article class="car-card" data-id="fw-004">
+          <div class="car-card-media">
+            <img src="images/mazda.webp" alt="Suzuki Swift GLX CVT" class="car-card-img" loading="lazy">
+            <span class="car-card-tag">Verified</span>
+            <button type="button" class="btn-favorite" onclick="window.FastWheels.toggleCarFavorite('fw-004', event)" aria-label="Add to favorites">♡</button>
+          </div>
+          <div class="car-card-body">
+            <h3 class="car-card-title">2023 Suzuki Swift GLX CVT</h3>
+            <div class="car-card-price">PKR 48.0 Lacs</div>
+            <div class="car-card-location"><span>📍</span> Karachi &bull; Used &bull; Hatchback</div>
+            <div class="car-card-specs">
+              <div class="car-card-spec-item">
+                <span>9,200 km</span>
+                <span>Mileage</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Petrol</span>
+                <span>Fuel</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>CVT</span>
+                <span>Gear</span>
+              </div>
+            </div>
+          </div>
+          <div class="car-card-actions">
+            <a href="pages/car-details.html?id=fw-004" class="btn-card btn-card-primary">View Details</a>
+          </div>
+        </article>
+
+        <article class="car-card" data-id="fw-005">
+          <div class="car-card-media">
+            <img src="images/taycan.webp" alt="Porsche Taycan Turbo S" class="car-card-img" loading="lazy">
+            <span class="car-card-tag">Exclusive</span>
+            <button type="button" class="btn-favorite" onclick="window.FastWheels.toggleCarFavorite('fw-005', event)" aria-label="Add to favorites">♡</button>
+          </div>
+          <div class="car-card-body">
+            <h3 class="car-card-title">2020 Porsche Taycan Turbo S</h3>
+            <div class="car-card-price">PKR 6.20 Crore</div>
+            <div class="car-card-location"><span>📍</span> Karachi &bull; Used &bull; Sedan</div>
+            <div class="car-card-specs">
+              <div class="car-card-spec-item">
+                <span>9,800 km</span>
+                <span>Mileage</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Electric</span>
+                <span>Fuel</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Automatic</span>
+                <span>Gear</span>
+              </div>
+            </div>
+          </div>
+          <div class="car-card-actions">
+            <a href="pages/car-details.html?id=fw-005" class="btn-card btn-card-primary">View Details</a>
+          </div>
+        </article>
+
+        <article class="car-card" data-id="fw-006">
+          <div class="car-card-media">
+            <img src="images/tesla.webp" alt="Tesla Model S Plaid" class="car-card-img" loading="lazy">
+            <span class="car-card-tag">Zero Meter</span>
+            <button type="button" class="btn-favorite" onclick="window.FastWheels.toggleCarFavorite('fw-006', event)" aria-label="Add to favorites">♡</button>
+          </div>
+          <div class="car-card-body">
+            <h3 class="car-card-title">2023 Tesla Model S Plaid</h3>
+            <div class="car-card-price">PKR 5.40 Crore</div>
+            <div class="car-card-location"><span>📍</span> Islamabad &bull; Used &bull; Sedan</div>
+            <div class="car-card-specs">
+              <div class="car-card-spec-item">
+                <span>4,100 km</span>
+                <span>Mileage</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Electric</span>
+                <span>Fuel</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>Direct Drive</span>
+                <span>Gear</span>
+              </div>
+            </div>
+          </div>
+          <div class="car-card-actions">
+            <a href="pages/car-details.html?id=fw-006" class="btn-card btn-card-primary">View Details</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Why Choose FastWheels Section -->
+    <section id="about-section" class="section container" aria-labelledby="why-heading">
+      <div class="section-title-wrap">
+        <h2 id="why-heading" class="section-title">Why Choose FastWheels?</h2>
+        <p class="section-subtitle">Bringing digital transparency, physical engineering verification, and secure transactions to Pakistan's automobile market.</p>
+      </div>
+
+      <div class="highlights-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); text-align: left;">
+        <article class="category-tile" style="align-items: flex-start; text-align: left; padding: 1.5rem;">
+          <div class="category-tile-icon">🔍</div>
+          <h3 class="category-tile-name" style="font-size: 1.15rem; margin-bottom: 0.5rem;">200+ Point Inspection</h3>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6;">Our certified automobile engineers check engine compression, paint thickness, suspension, computer OBD diagnostics, and chassis integrity.</p>
+        </article>
+
+        <article class="category-tile" style="align-items: flex-start; text-align: left; padding: 1.5rem;">
+          <div class="category-tile-icon">🤝</div>
+          <h3 class="category-tile-name" style="font-size: 1.15rem; margin-bottom: 0.5rem;">Sell It For Me Service</h3>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6;">Short on time? Let our professional team handle buyer calls, manage physical viewings, arrange documentation, and ensure you get top market value.</p>
+        </article>
+
+        <article class="category-tile" style="align-items: flex-start; text-align: left; padding: 1.5rem;">
+          <div class="category-tile-icon">🛡️</div>
+          <h3 class="category-tile-name" style="font-size: 1.15rem; margin-bottom: 0.5rem;">Biometric &amp; Excise Verified</h3>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.6;">Every car listed under our certified program goes through excise duty clearance, biometric verification check, and anti-fraud documentation match.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="section container" aria-label="Post Ad Call to Action">
+      <div style="background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); color: #ffffff; border-radius: var(--border-radius-lg); padding: 3rem 1.5rem; text-align: center; box-shadow: var(--shadow-md);">
+        <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.5rem;">Looking to Sell Your Car in Pakistan?</h2>
+        <p style="font-size: 1rem; color: #cbd5e1; max-width: 600px; margin: 0 auto 1.5rem;">List your vehicle on FastWheels for free and reach millions of genuine verified car buyers across Pakistan.</p>
+        <a href="pages/post-ad.html" class="btn-search" style="display: inline-flex; width: auto; padding: 0.8rem 2rem; font-size: 1rem;">Post Your Free Ad Now</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Unified Semantic Footer Across All Pages -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <h3>Fast<span>Wheels</span></h3>
+          <p>FastWheels is Pakistan's premier automotive technology marketplace, modeled with high performance, semantic HTML5, pure CSS3, and vanilla JavaScript.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Explore Cars</h4>
+          <ul class="footer-links">
+            <li><a href="pages/used-cars.html">Used Cars for Sale</a></li>
+            <li><a href="pages/car-details.html">Car Details &amp; Specs</a></li>
+            <li><a href="pages/post-ad.html">Post Vehicle Ad</a></li>
+            <li><a href="#featured-vehicles">Featured Cars</a></li>
+          </ul>
+        </div>
+
+        <!-- Major Cities -->
+        <div class="footer-col">
+          <h4>Cars by City</h4>
+          <ul class="footer-links">
+            <li><a href="pages/used-cars.html?city=Lahore">Cars in Lahore</a></li>
+            <li><a href="pages/used-cars.html?city=Karachi">Cars in Karachi</a></li>
+            <li><a href="pages/used-cars.html?city=Islamabad">Cars in Islamabad</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="#about-section">About FastWheels</a></li>
+            <li><a href="docs/README.md">Developer Guide</a></li>
+            <li><a href="docs/ai-logs/26i-3249/README.md">Session Logs</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>
+          &copy; 2026 FastWheels Pakistan. All rights reserved.
+        </div>
+        <div>
+          Helpline: 042-111-WHEELS (94335) &bull; Mon - Sat: 9:00 AM - 8:00 PM
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
