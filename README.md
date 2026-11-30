@@ -23,3 +23,6 @@ So our website is Fastwheels where you can sell your cars and buy cars.
 
 My role was to sell your car, instant valuation and my seller listings.
 
+Fastwheels: your one stop shop to your dream car
+Theme: Car showroom and dealership (Theme #54)
+Group: SE-A Group 4

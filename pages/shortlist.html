@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View and manage your saved shortlist on FastWheels Pakistan. Compare specifications, verified market prices in PKR, and details for up to 3 cars.">
+  <title>My Shortlist | FastWheels Pakistan</title>
+
+  <!-- Bootstrap CSS for grid & responsive utilities -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <!-- FastWheels Shared Stylesheet for Theme and Colors -->
+  <link rel="stylesheet" href="../css/styles.css">
+
+  <!-- Page-Specific Shortlist Stylesheet -->
+  <link rel="stylesheet" href="../css/shortlist.css">
+
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpeg">
+</head>
+<body class="shortlist-page">
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Unified Semantic Header Across All Pages -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+
+      <!-- Mobile Hamburger Toggle (Left on Mobile <768px via CSS order: 1) -->
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+      </button>
+
+      <!-- FastWheels Brand Identity (Left on Desktop, Centered on Mobile <768px) -->
+      <a href="../index.html" class="brand" aria-label="FastWheels Home">
+        <img src="../images/logo.jpeg" alt="FastWheels Official Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-name">Fast<span>Wheels</span></span>
+          <span class="brand-tagline">Drive Your Passion</span>
+        </div>
+      </a>
+
+      <!-- Desktop Main Navigation -->
+      <nav id="primary-navigation" class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="used-cars.html" class="nav-link">Featured Inventory</a></li>
+          <li><a href="car-details.html" class="nav-link">Car Details</a></li>
+          <li><a href="post-ad.html" class="nav-link">Sell Your Car</a></li>
+          <li><a href="../index.html#about-section" class="nav-link">About Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Button in Header (Right on Desktop & Mobile) -->
+      <div class="header-cta-group">
+        <a href="post-ad.html" class="btn-post-ad">
+          <span>+</span> <span class="desktop-text">Post an </span>Ad
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Semantic Main Content -->
+  <main id="main-content" class="container shortlist-main-wrapper">
+
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="shortlist-breadcrumb">
+      <a href="../index.html">Home</a> &gt; 
+      <a href="used-cars.html">Used Cars</a> &gt; 
+      <span aria-current="page">My Shortlist</span>
+    </nav>
+
+    <!-- Page Hero Banner -->
+    <section class="shortlist-hero" aria-labelledby="shortlist-page-heading">
+      <span class="shortlist-badge">Saved Vehicles</span>
+      <h1 id="shortlist-page-heading" class="shortlist-title">My Shortlist</h1>
+      <p class="shortlist-subtitle">
+        Review, manage, and compare your saved vehicles. Keep track of verified Pakistani market prices in PKR and compare up to 3 shortlisted cars side-by-side.
+      </p>
+    </section>
+
+    <!-- Real-time Alert & Feedback Area -->
+    <section id="shortlist-alert-region" class="shortlist-alert-region" aria-live="polite" aria-atomic="true">
+      <!-- Alerts populated dynamically by js/shortlist.js -->
+    </section>
+
+    <!-- Shortlist Control Bar: Counter, Total Price, Compare Button -->
+    <section class="shortlist-toolbar" aria-label="Shortlist Overview and Actions">
+      <div class="toolbar-stats-group">
+        <div class="toolbar-stat-card">
+          <span class="toolbar-stat-label">Saved Cars</span>
+          <span id="shortlist-counter" class="toolbar-stat-value">0 / 3</span>
+        </div>
+        <div class="toolbar-stat-card">
+          <span class="toolbar-stat-label">Total Price (PKR)</span>
+          <span id="shortlist-total-price" class="toolbar-stat-value price-highlight">PKR 0</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <button type="button" id="btn-compare-cars" class="btn-compare-cars" disabled aria-disabled="true" title="Add 2 or more cars to compare">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3h5v5"></path>
+            <path d="M4 20L21 3"></path>
+            <path d="M21 16v5h-5"></path>
+            <path d="M15 15l6 6"></path>
+            <path d="M4 4l5 5"></path>
+          </svg>
+          <span>Compare Cars</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Saved Shortlist Section -->
+    <section class="shortlist-section" aria-labelledby="saved-cars-heading">
+      <h2 id="saved-cars-heading" class="visually-hidden">Saved Cars</h2>
+      <div id="shortlist-container" class="cars-grid shortlist-cars-grid">
+        <!-- Rendered dynamically by js/shortlist.js -->
+      </div>
+    </section>
+
+    <!-- Available Cars Section -->
+    <section class="available-cars-section" aria-labelledby="available-heading">
+      <div class="section-title-wrap">
+        <h2 id="available-heading" class="section-title">Available Cars</h2>
+        <p class="section-subtitle">
+          Browse verified cars from Pakistani sellers and save up to 3 cars to your shortlist.
+        </p>
+      </div>
+
+      <div id="available-cars-container" class="cars-grid available-cars-grid">
+        <!-- Rendered dynamically by js/shortlist.js -->
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparison Modal (Bootstrap Modal) -->
+    <div class="modal fade" id="compareCarsModal" tabindex="-1" aria-labelledby="compareCarsModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content comparison-modal-content">
+          <div class="modal-header comparison-modal-header">
+            <div>
+              <h3 class="modal-title h5 mb-1" id="compareCarsModalLabel">Vehicle Comparison</h3>
+              <p class="modal-subtitle mb-0">Side-by-side technical and pricing analysis of your saved vehicles</p>
+            </div>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close comparison modal"></button>
+          </div>
+          <div class="modal-body comparison-modal-body p-0">
+            <div id="comparison-table-wrapper" class="table-responsive">
+              <!-- Rendered dynamically by js/shortlist.js -->
+            </div>
+          </div>
+          <div class="modal-footer comparison-modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- More from FastWheels Row -->
+    <div class="more-fastwheels-row" style="margin-top: 2.5rem; padding: 1.25rem 0; border-top: 1px solid var(--color-border); text-align: center; font-size: 0.9rem; color: var(--color-text-muted);">
+      <span style="font-weight: 600; color: var(--color-text-main); margin-right: 0.5rem;">More from FastWheels:</span>
+      <a href="branches.html" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">Branches</a>
+      <span style="margin: 0 0.5rem;" aria-hidden="true">&bull;</span>
+      <a href="reviews.html" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">Reviews</a>
+    </div>
+
+  </main>
+
+  <!-- Unified Semantic Footer Across All Pages -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <h3>Fast<span>Wheels</span></h3>
+          <p>FastWheels is Pakistan's premier automotive technology marketplace, modeled with high performance, semantic HTML5, pure CSS3, and vanilla JavaScript.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Explore Cars</h4>
+          <ul class="footer-links">
+            <li><a href="used-cars.html">Used Cars for Sale</a></li>
+            <li><a href="car-details.html">Car Details &amp; Specs</a></li>
+            <li><a href="post-ad.html">Post Vehicle Ad</a></li>
+            <li><a href="../index.html#featured-vehicles">Featured Cars</a></li>
+          </ul>
+        </div>
+
+        <!-- Major Cities -->
+        <div class="footer-col">
+          <h4>Cars by City</h4>
+          <ul class="footer-links">
+            <li><a href="used-cars.html?city=Lahore">Cars in Lahore</a></li>
+            <li><a href="used-cars.html?city=Karachi">Cars in Karachi</a></li>
+            <li><a href="used-cars.html?city=Islamabad">Cars in Islamabad</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html#about-section">About FastWheels</a></li>
+            <li><a href="branches.html">Dealership Locations</a></li>
+            <li><a href="../docs/README.md">Developer Guide</a></li>
+            <li><a href="../docs/ai-logs/26i-3249/README.md">Session Logs</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>
+          &copy; 2026 FastWheels Pakistan. All rights reserved.
+        </div>
+        <div>
+          Helpline: 042-111-WHEELS (94335) &bull; Mon - Sat: 9:00 AM - 8:00 PM
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Bundle JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Shared FastWheels Vanilla JavaScript -->
+  <script src="../js/main.js"></script>
+
+  <!-- Shortlist Page Controller -->
+  <script src="../js/shortlist.js"></script>
+</body>
+</html>
