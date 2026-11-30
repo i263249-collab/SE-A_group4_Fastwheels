@@ -1,53 +1,442 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Post your car for sale on FastWheels Pakistan. Free ad posting for verified sellers. Group SE-A_Group04, Roll No. i263249.">
-  <title>Post An Ad | Sell Your Car Free on FastWheels</title>
+  <meta name="description" content="Post your car for sale on FastWheels Pakistan. Free vehicle ad listing with 200+ point verified inspection. Group SE-A_Group04.">
+  <meta name="keywords" content="Sell Your Car, FastWheels, PakWheels, used cars Pakistan, post ad car, instant valuation">
+  <meta name="author" content="Group SE-A_Group04">
+  <title>Sell Your Car | FastWheels Pakistan</title>
+
+  <!-- Shared CSS Stylesheet -->
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="icon" type="image/jpeg" href="../images/logo.jpeg">
+
   <style>
-    .form-container-card {
-      background: #ffffff;
+    .thin-border-card {
+      background: var(--color-surface);
       border: 1px solid var(--color-border);
       border-radius: var(--border-radius-md);
-      padding: var(--spacing-2xl);
-      max-width: 800px;
-      margin: 0 auto;
+      padding: var(--spacing-xl);
       box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
-    .form-step-title {
-      font-size: 1.25rem;
-      color: var(--color-primary);
-      border-bottom: 2px solid var(--color-border);
-      padding-bottom: 0.5rem;
-      margin-top: 1.5rem;
-      margin-bottom: 1.25rem;
-      font-weight: 700;
+
+    .thin-border-card:hover {
+      border-color: var(--color-border-hover);
     }
-    .form-step-title:first-of-type {
-      margin-top: 0;
+
+    .sell-hero {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 70%, #0d47a1 100%);
+      color: #ffffff;
+      padding: 3rem 0;
+      border-bottom: 4px solid var(--color-accent);
     }
-    .form-row {
+
+    .sell-hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      margin-bottom: 1rem;
+      grid-template-columns: 1.25fr 1fr;
+      gap: var(--spacing-xl);
+      align-items: center;
     }
-    @media (max-width: 600px) {
-      .form-row {
+
+    @media (max-width: 900px) {
+      .sell-hero-grid {
         grid-template-columns: 1fr;
       }
     }
-    .required {
+
+    .sell-hero-badge {
+      display: inline-block;
+      background-color: rgba(211, 47, 47, 0.25);
+      border: 1px solid var(--color-accent);
+      color: #ff8a80;
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      padding: 0.25rem 0.85rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .sell-hero-title {
+      font-size: var(--font-size-3xl);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: -0.02em;
+    }
+
+    .sell-hero-title span {
+      color: #ff8a80;
+    }
+
+    .sell-hero-subtitle {
+      font-size: var(--font-size-md);
+      color: #cbd5e1;
+      margin-bottom: var(--spacing-md);
+      line-height: 1.6;
+    }
+
+    .hero-preview-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border-radius: var(--border-radius-md);
+      padding: var(--spacing-md);
+      text-align: center;
+    }
+
+    .hero-preview-img-wrap {
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 37, 80, 0.5);
+      border-radius: var(--border-radius-sm);
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-preview-img {
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .hero-preview-box:hover .hero-preview-img {
+      transform: scale(1.05);
+    }
+
+    .hero-preview-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--font-size-xs);
+      color: #cbd5e1;
+      padding-top: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-preview-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ff8a80;
+    }
+
+    .form-step-title {
+      font-size: 1.2rem;
+      color: var(--color-primary);
+      border-bottom: 2px solid var(--color-border);
+      padding-bottom: 0.5rem;
+      margin-top: 1.75rem;
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+    }
+
+    .form-step-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .form-two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 768px) {
+      .form-two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      color: var(--color-text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .required-star {
       color: var(--color-accent);
       font-weight: bold;
     }
+
     .helper-text {
       font-size: 0.75rem;
       color: var(--color-text-muted);
       margin-top: 0.25rem;
+      display: block;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      font-size: var(--font-size-base);
+      font-family: inherit;
+      color: var(--color-text-main);
+      background-color: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-sm);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(10, 54, 114, 0.15);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--color-accent) !important;
+      background-color: #fff8f8;
+      box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.15);
+    }
+
+    .field-error-msg {
+      display: none;
+      color: var(--color-accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+
+    .field-error-msg.visible {
+      display: block;
+    }
+
+    .validation-alert-box {
+      display: none;
+      background-color: #fef2f2;
+      border: 1px solid #f87171;
+      border-radius: var(--border-radius-sm);
+      color: #991b1b;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+    }
+
+    .validation-alert-box.visible {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .certified-box {
+      border: 1px solid var(--color-border);
+      background-color: #f8fafc;
+      border-radius: var(--border-radius-sm);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .certified-box:hover,
+    .certified-box.active {
+      border-color: var(--color-primary);
+      background-color: #eff6ff;
+    }
+
+    .certified-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--color-accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .certified-title {
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      color: var(--color-primary);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .certified-desc {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .btn-submit {
+      background-color: var(--color-accent);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 0.9rem 2.5rem;
+      border-radius: var(--border-radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      border: 2px solid #b71c1c;
+      box-shadow: 0 4px 14px rgba(211, 47, 47, 0.4);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(211, 47, 47, 0.5);
+    }
+
+    .form-actions-bottom {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .form-actions-bottom {
+        justify-content: stretch;
+      }
+      .btn-submit {
+        width: 100%;
+      }
+    }
+
+    .success-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 50, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInOverlay 0.25s ease;
+    }
+
+    .success-modal-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .success-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(10, 20, 50, 0.35), 0 4px 16px rgba(10, 20, 50, 0.2);
+      padding: 2.5rem 2.25rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      margin: 1rem;
+      position: relative;
+      text-align: center;
+      animation: slideUpModal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideUpModal {
+      from { opacity: 0; transform: translateY(32px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .success-modal-close {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.18s ease;
+      padding: 0.2rem 0.4rem;
+      border-radius: 50%;
+    }
+
+    .success-modal-close:hover {
+      color: #DC2626;
+      transform: rotate(90deg);
+    }
+
+    .success-modal-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 6px 20px rgba(29, 78, 216, 0.4);
+    }
+
+    .success-modal-icon svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .success-modal-heading {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1E3A8A;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .success-modal-subtext {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin: 0 0 2rem;
+      line-height: 1.55;
+    }
+
+    .success-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      background: #DC2626;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 2px solid #b91c1c;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .success-modal-btn:hover {
+      background: #b91c1c;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.5);
+    }
+
+    .success-modal-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 1.5rem 0 1.25rem;
     }
   </style>
 </head>
@@ -67,181 +456,10 @@
         </div>
       </a>
 
-      <!-- Mobile Navigation Hamburger Button -->
       <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
         <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
           <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
         </svg>
       </button>
 
-      <nav id="primary-navigation" class="main-nav" role="navigation" aria-label="Main Navigation">
-        <ul class="nav-list">
-          <li><a href="../index.html" class="nav-link">Home</a></li>
-          <li><a href="used-cars.html" class="nav-link">Featured Inventory</a></li>
-          <li><a href="car-details.html" class="nav-link">Featured Specs</a></li>
-          <li><a href="post-ad.html" class="nav-link active" aria-current="page">Sell Your Car</a></li>
-          <li><a href="../index.html#about-section" class="nav-link">About Us</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta-group">
-        <a href="post-ad.html" class="btn-post-ad">
-          <span>+</span> Post an Ad
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Semantic Main Content -->
-  <main id="main-content" class="container section">
-    <div class="section-title-wrap">
-      <h1 class="section-title">Sell Your Car On FastWheels</h1>
-      <p class="section-subtitle">Reach verified buyers across Pakistan in 3 simple steps. Complete your ad details below.</p>
-    </div>
-
-    <div class="form-container-card">
-      <form id="sell-car-form" onsubmit="event.preventDefault(); alert('Success! Your vehicle ad has been queued for verification on FastWheels.');">
-        
-        <!-- Step 1: Car Information -->
-        <h2 class="form-step-title">1. Vehicle Details</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ad-city">City <span class="required">*</span></label>
-            <select id="ad-city" class="form-control" required>
-              <option value="">Select City</option>
-              <option value="Lahore">Lahore</option>
-              <option value="Karachi">Karachi</option>
-              <option value="Islamabad">Islamabad</option>
-              <option value="Rawalpindi">Rawalpindi</option>
-              <option value="Peshawar">Peshawar</option>
-              <option value="Faisalabad">Faisalabad</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ad-year">Model Year <span class="required">*</span></label>
-            <select id="ad-year" class="form-control" required>
-              <option value="">Select Year</option>
-              <option value="2025">2025</option>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
-              <option value="2022">2022</option>
-              <option value="2021">2021</option>
-              <option value="2020">2020</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ad-make">Make / Brand <span class="required">*</span></label>
-            <select id="ad-make" class="form-control" required>
-              <option value="">Select Make</option>
-              <option value="Audi">Audi</option>
-              <option value="Bentley">Bentley</option>
-              <option value="Koenigsegg">Koenigsegg</option>
-              <option value="Mazda">Mazda</option>
-              <option value="Peugeot">Peugeot</option>
-              <option value="Porsche">Porsche</option>
-              <option value="Tesla">Tesla</option>
-              <option value="Toyota">Toyota</option>
-              <option value="Honda">Honda</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ad-model">Model Name <span class="required">*</span></label>
-            <input type="text" id="ad-model" class="form-control" placeholder="e.g. e-tron GT / Taycan / Continental" required>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ad-mileage">Mileage (km) <span class="required">*</span></label>
-            <input type="number" id="ad-mileage" class="form-control" placeholder="e.g. 15000" min="0" required>
-          </div>
-          <div class="form-group">
-            <label for="ad-price">Expected Price (PKR) <span class="required">*</span></label>
-            <input type="number" id="ad-price" class="form-control" placeholder="e.g. 45000000" required>
-            <span class="helper-text">Enter whole number without commas.</span>
-          </div>
-        </div>
-
-        <!-- Step 2: Inspection & Verification -->
-        <h2 class="form-step-title">2. Inspection &amp; Certification</h2>
-        <div class="form-group" style="margin-bottom: 1rem;">
-          <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 500; cursor: pointer;">
-            <input type="checkbox" id="ad-inspection" checked>
-            <span>Book a FastWheels 200+ Point Doorstep Inspection (Recommended for faster sales)</span>
-          </label>
-        </div>
-
-        <!-- Step 3: Contact Info -->
-        <h2 class="form-step-title">3. Contact Details</h2>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ad-seller-name">Full Name <span class="required">*</span></label>
-            <input type="text" id="ad-seller-name" class="form-control" placeholder="Your name" required>
-          </div>
-          <div class="form-group">
-            <label for="ad-seller-phone">Mobile Number (WhatsApp) <span class="required">*</span></label>
-            <input type="tel" id="ad-seller-phone" class="form-control" placeholder="0300-1234567" required pattern="03[0-9]{9}">
-            <span class="helper-text">Format: 03001234567 (11 digits)</span>
-          </div>
-        </div>
-
-        <div style="margin-top: 2rem;">
-          <button type="submit" class="btn-search" style="width: 100%; font-size: 1.1rem; padding: 0.85rem;">
-            Submit Free Ad Listing
-          </button>
-        </div>
-
-      </form>
-    </div>
-  </main>
-
-  <!-- Semantic Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container footer-top">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>Fast<span>Wheels</span></h3>
-          <p>Seller Ad Posting &amp; Inspection Scheduling Module.</p>
-          <div class="footer-meta-box">
-            <p><strong>FastWheels</strong> Automotive Marketplace</p>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="used-cars.html">Used Cars</a></li>
-            <li><a href="car-details.html">Featured Specs</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Seller Tips</h4>
-          <ul class="footer-links">
-            <li><a href="#">Clear High-Resolution Photos</a></li>
-            <li><a href="#">Set Competitive Prices</a></li>
-            <li><a href="#">Verify Vehicle Papers</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Documentation</h4>
-          <ul class="footer-links">
-            <li><a href="../docs/README.md">Developer Guide</a></li>
-            <li><a href="../docs/ai-logs/26i-3249/session-01-base-setup.md">Session Logs</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <div>&copy; 2026 FastWheels. All rights reserved.</div>
-        <div>Theme: Royal-Blue &amp; Crimson-Red</div>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/main.js"></script>
-</body>
-</html>
+      <nav id="primary-navigation" class="main-nav" role

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Seller Listings - Manage your posted vehicle ads on FastWheels Pakistan. Group SE-A_Group04, Roll No. i263000.">
+  <meta name="keywords" content="My Listings, Seller Dashboard, FastWheels, manage car ads, vehicle listings Pakistan">
+  <meta name="author" content="Group SE-A_Group04 (Roll No. i263000)">
+  <title>MY SELLER LISTINGS | FastWheels</title>
+
+  <!-- Shared CSS Stylesheet -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpeg">
+
+  <style>
+    /* ==========================================================================
+       My Seller Listings Page — 3rd Prototype Screen
+       Theme: Royal-Blue (#1E3A8A / #1D4ED8) & Crimson-Red (#DC2626) & White
+       Roll No: i263000 | Branch: i263000
+       ========================================================================== */
+
+    /* ── Hero Banner ─────────────────────────────────────────────────────────── */
+    .listings-hero {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 70%, #0d47a1 100%);
+      color: #ffffff;
+      padding: 3rem 0 3.25rem;
+      border-bottom: 4px solid var(--color-accent);
+    }
+
+    .listings-hero-badge {
+      display: inline-block;
+      background-color: rgba(211, 47, 47, 0.25);
+      border: 1px solid var(--color-accent);
+      color: #ff8a80;
+      font-size: var(--font-size-xs);
+      font-weight: 700;
+      padding: 0.25rem 0.85rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .listings-hero-title {
+      font-size: var(--font-size-3xl);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: var(--spacing-xs);
+      letter-spacing: -0.02em;
+    }
+
+    .listings-hero-subtitle {
+      font-size: var(--font-size-md);
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    /* ── Section Headers ─────────────────────────────────────────────────────── */
+    .dash-section-heading {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--color-border);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Dashboard Summary Cards ─────────────────────────────────────────────── */
+    .dashboard-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .dash-stat-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .dash-stat-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .dash-stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .dash-stat-icon.blue  { background: #eff6ff; }
+    .dash-stat-icon.red   { background: #fef2f2; }
+    .dash-stat-icon.green { background: #f0fdf4; }
+    .dash-stat-icon.amber { background: #fffbeb; }
+
+    .dash-stat-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--color-primary);
+      line-height: 1;
+      margin-bottom: 0.15rem;
+    }
+
+    .dash-stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── State-Flow Stepper (visual 4-step progress) ─────────────────────────── */
+    .state-stepper-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+
+    .state-stepper {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      min-width: 500px;
+    }
+
+    .stepper-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .stepper-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+
+    .stepper-item.done:not(:last-child)::after,
+    .stepper-item.active:not(:last-child)::after {
+      background: #1D4ED8;
+    }
+
+    .stepper-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #94a3b8;
+      position: relative;
+      z-index: 1;
+      transition: all 0.25s ease;
+    }
+
+    .stepper-item.done .stepper-dot {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #ffffff;
+    }
+
+    .stepper-item.active .stepper-dot {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+    }
+
+    .stepper-label {
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      max-width: 90px;
+      line-height: 1.3;
+    }
+
+    .stepper-item.done  .stepper-label { color: #1D4ED8; }
+    .stepper-item.active .stepper-label { color: #DC2626; }
+
+    /* ── Listing Rows (Edit Listing Section) ─────────────────────────────────── */
+    .listing-row {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--border-radius-md);
+      padding: 1.1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      flex-wrap: wrap;
+    }
+
+    .listing-row:hover {
+      border-color: #1D4ED8;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.1);
+    }
+
+    .listing-thumb {
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      flex-shrink: 0;
+      background: #f1f5f9;
+    }
+
+    .listing-details {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .listing-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .listing-meta {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .listing-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #DC2626;
+      white-space: nowrap;
+    }
+
+    /* Status badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.2s ease;
+    }
+
+    .status-badge:hover { opacity: 0.82; }
+
+    .badge-no-listing   { background: #f1f5f9; color: #64748b; border-color: #cbd5e1; }
+    .badge-creating     { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+    .badge-pending      { background: #eff6ff; color: #1E3A8A; border-color: #93c5fd; }
+    .badge-live         { background: #f0fdf4; color: #14532d; border-color: #86efac; }
+    .badge-certified    { background: #ecfdf5; color: #047857; border-color: #a7f3d0; font-size: 0.7rem; }
+
+    /* Action icon buttons */
+    .listing-actions {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      background: #f8fafc;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+
+    .btn-icon.edit:hover   { background: #eff6ff; color: #1D4ED8; border-color: #93c5fd; }
+    .btn-icon.delete:hover { background: #fef2f2; color: #DC2626; border-color: #fca5a5; }
+
+    /* Empty-state block */
+    .empty-state-box {
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: var(--border-radius-md);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .empty-state-box .es-icon {
+      font-size: 2.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-state-box p {
+      font-size: 0.95rem;
+      margin: 0.4rem 0 1.25rem;
+    }
+
+    .btn-new-listing {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #DC2626;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 0.7rem 1.6rem;
+      border-radius: var(--border-radius-sm);
+      border: 2px solid #b91c1c;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+      transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+    }
+
+    .btn-new-listing:hover {
+      background: #b91c1c;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4);
+    }
+
+    /* ── State Modal / Popup ─────────────────────────────────────────────────── */
+    .state-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 50, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      animation: smFadeIn 0.22s ease;
+    }
+
+    .state-modal-overlay.active { display: flex; }
+
+    @keyframes smFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .state-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(10, 20, 50, 0.3);
+      width: 100%;
+      max-width: 480px;
+      margin: 1rem;
+      position: relative;
+      animation: smSlideUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+
+    @keyframes smSlideUp {
+      from { opacity: 0; transform: translateY(28px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Colour strip at top of modal varies per state */
+    .state-modal-strip {
+      height: 5px;
+    }
+
+    .strip-no-listing { background: #94a3b8; }
+    .strip-creating   { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .strip-pending    { background: linear-gradient(90deg, #1E3A8A, #1D4ED8); }
+    .strip-live       { background: linear-gradient(90deg, #16a34a, #15803d); }
+
+    .state-modal-body {
+      padding: 2rem 2rem 1.75rem;
+    }
+
+    /* Close btn */
+    .state-modal-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: color 0.18s, transform 0.18s;
+      padding: 0.2rem 0.4rem;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .state-modal-close:hover { color: #DC2626; transform: rotate(90deg); }
+
+    .state-modal-icon-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin: 0 0 1.1rem;
+    }
+
+    .ico-wrap-gray   { background: #f1f5f9; }
+    .ico-wrap-amber  { background: #fffbeb; }
+    .ico-wrap-blue   { background: #eff6ff; }
+    .ico-wrap-green  { background: #f0fdf4; }
+
+    .state-modal-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin: 0 0 0.4rem;
+    }
+
+    .state-modal-desc {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin: 0 0 1.4rem;
+      line-height: 1.55;
+    }
+
+    /* Detail rows inside modal (State 2 — Creating Listing review) */
+    .modal-detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.875rem;
+    }
+
+    .modal-detail-row:last-of-type { border-bottom: none; }
+
+    .modal-detail-label { color: #94a3b8; font-weight: 600; }
+    .modal-detail-val   { color: #1e293b; font-weight: 700; }
+
+    /* Modal action buttons */
+    .modal-actions {
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal-primary {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.75rem 1rem;
+      background: #DC2626;
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 800;
+      border: 2px solid #b91c1c;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+      transition: background 0.18s, transform 0.15s;
+      text-align: center;
+    }
+
+    .btn-modal-primary:hover {
+      background: #b91c1c;
+      transform: translateY(-1px);
+    }
+
+    .btn-modal-secondary {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.75rem 1rem;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: background 0.18s, border-color 0.18s;
+      text-align: center;
+    }
+
+    .btn-modal-secondary:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1D4ED8;
+    }
+
+    /* Edit-listing modal — form fields */
+    .edit-form-group { margin-bottom: 1rem; }
+
+    .edit-form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .edit-form-control {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      box-sizing: border-box;
+    }
+
+    .edit-form-control:focus {
+      border-color: #1D4ED8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .edit-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .edit-form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── Responsive tweaks ───────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .listing-row { flex-direction: column; align-items: flex-start; }
+      .listing-actions { margin-top: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Semantic Header -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <!-- Brand Logo & Identity -->
+      <a href="../index.html" class="brand" aria-label="FastWheels Home">
+        <img src="../images/logo.jpeg" alt="FastWheels Official Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-name">Fast<span>Wheels</span></span>
+          <span class="brand-tagline">Drive Your Passion</span>
+        </div>
+      </a>
+
+      <!-- Mobile Navigation Hamburger Button -->
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+
+      <!-- Main Navigation -->
+      <nav id="primary-navigation" class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="used-cars.html" class="nav-link">Featured Inventory</a></li>
+          <li><a href="car-details.html" class="nav-link">Car Details</a></li>
+          <li><a href="post-ad.html" class="nav-link">Sell Your Car</a></li>
+          <li><a href="../index.html#about-section" class="nav-link">About Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Call to Action Button in Header -->
+      <div class="header-cta-group">
+        <a href="post-ad.html" class="btn-post-ad">
+          <span>+</span> Post an Ad
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="listings-hero" aria-labelledby="main-listings-heading">
+    <div class="container">
+      <span class="listings-hero-badge">Seller Dashboard</span>
+      <h1 id="main-listings-heading" class="listings-hero-title">MY SELLER LISTINGS</h1>
+      <p class="listings-hero-subtitle">Review, manage, and track the status of your posted vehicle ads.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       Main Content
+       =================================================================== -->
+  <main id="main-content" class="container section">
+
+    <!-- ================================================================
+         SECTION A: DASHBOARD
+         ================================================================ -->
+    <section aria-labelledby="dashboard-heading">
+      <h2 id="dashboard-heading" class="dash-section-heading">Dashboard</h2>
+
+      <!-- Summary / Stat Cards -->
+      <div class="dashboard-cards-row" id="dash-cards-row">
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon blue">🚗</div>
+          <div>
+            <div class="dash-stat-num" id="stat-total">1</div>
+            <div class="dash-stat-label">Total Listings</div>
+          </div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon green">✅</div>
+          <div>
+            <div class="dash-stat-num" id="stat-live">0</div>
+            <div class="dash-stat-label">Live</div>
+          </div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon amber">⏳</div>
+          <div>
+            <div class="dash-stat-num" id="stat-pending">1</div>
+            <div class="dash-stat-label">Pending Approval</div>
+          </div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-icon red">🗂️</div>
+          <div>
+            <div class="dash-stat-num" id="stat-draft">0</div>
+            <div class="dash-stat-label">Drafts</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-State Stepper (visual flow indicator) -->
+      <div class="state-stepper-wrap" aria-label="Listing state flow">
+        <div class="state-stepper" id="state-stepper">
+          <!-- State 1 -->
+          <div class="stepper-item done" id="step-1">
+            <div class="stepper-dot">✓</div>
+            <div class="stepper-label">No Listings</div>
+          </div>
+          <!-- State 2 -->
+          <div class="stepper-item done" id="step-2">
+            <div class="stepper-dot">✓</div>
+            <div class="stepper-label">Creating Listing</div>
+          </div>
+          <!-- State 3 -->
+          <div class="stepper-item active" id="step-3">
+            <div class="stepper-dot">3</div>
+            <div class="stepper-label">Pending Approval</div>
+          </div>
+          <!-- State 4 -->
+          <div class="stepper-item" id="step-4">
+            <div class="stepper-dot">4</div>
+            <div class="stepper-label">Live / Editing</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================================================================
+         SECTION C: EDIT LISTING
+         ================================================================ -->
+    <section aria-labelledby="edit-listing-heading" style="margin-top: 2.5rem;">
+      <h2 id="edit-listing-heading" class="dash-section-heading">Edit Listing</h2>
+
+      <!-- Listing rows container — populated from localStorage or placeholder -->
+      <div id="listings-container">
+        <!-- Populated by JS on DOMContentLoaded -->
+      </div>
+
+      <!-- Empty-state shown when no listings exist -->
+      <div id="empty-state" class="empty-state-box" style="display: none;">
+        <div class="es-icon">🚘</div>
+        <h3 style="font-size: 1.1rem; font-weight: 800; color: #1E3A8A; margin: 0 0 0.4rem;">No Listings Yet</h3>
+        <p>You haven't posted any vehicle ads. Start by filling out the Sell Your Car form.</p>
+        <button type="button" class="btn-new-listing" onclick="window.location.href='post-ad.html'">
+          + Post Your Car
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       STATE MODAL / POPUP — 4 States
+       Triggered on page-load (from "Create a Listing" btn) or by clicking a status badge
+       =================================================================== -->
+  <div
+    id="state-modal"
+    class="state-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sm-title"
+    aria-describedby="sm-desc"
+  >
+    <div class="state-modal-card">
+
+      <!-- Colour strip (swapped by JS per state) -->
+      <div class="state-modal-strip" id="sm-strip"></div>
+
+      <!-- Close button -->
+      <button type="button" class="state-modal-close" id="sm-close" aria-label="Close">&#215;</button>
+
+      <div class="state-modal-body">
+
+        <!-- Icon -->
+        <div class="state-modal-icon-wrap" id="sm-icon-wrap">
+          <span id="sm-icon"></span>
+        </div>
+
+        <!-- Title & description -->
+        <h3 class="state-modal-title" id="sm-title"></h3>
+        <p class="state-modal-desc"  id="sm-desc"></p>
+
+        <!-- Dynamic content area (review rows / edit form) -->
+        <div id="sm-content"></div>
+
+        <!-- Action buttons -->
+        <div class="modal-actions" id="sm-actions"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       Shared Footer — exact copy from post-ad.html / instant-valuation.html
+       Only "Assigned Page" label changed for 3rd page
+       =================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Fast<span>Wheels</span></h3>
+          <p>Used car classifieds portal engineered for Pakistan's automobile community.</p>
+          <div class="footer-meta-box">
+            <p><strong>Assigned Page:</strong> My Seller Listings</p>
+            <p><strong>Group:</strong> SE-A_Group04 | <strong>Roll No:</strong> i263000</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore Cars</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home Page</a></li>
+            <li><a href="used-cars.html">Used Cars</a></li>
+            <li><a href="car-details.html">Featured Specs</a></li>
+            <li><a href="post-ad.html">Post Vehicle Ad</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Cities</h4>
+          <ul class="footer-links">
+            <li><a href="used-cars.html?city=Lahore">Used Cars in Lahore</a></li>
+            <li><a href="used-cars.html?city=Karachi">Used Cars in Karachi</a></li>
+            <li><a href="used-cars.html?city=Islamabad">Used Cars in Islamabad</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <ul class="footer-links">
+            <li><a href="../docs/README.md">Developer Guide</a></li>
+            <li><a href="../docs/ai-logs/26i-3249/session-01-base-setup.md">Session Logs</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>&copy; 2026 FastWheels. Group SE-A_Group04. All rights reserved.</div>
+        <div>Theme: Royal Blue &amp; Crimson Red &bull; Roll Number: i263000</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared main.js -->
+  <script src="../js/main.js"></script>
+
+  <script>
+    'use strict';
+
+    /* =====================================================================
+       My Seller Listings — Page 3 Logic
+       Roll No: i263000 | Branch: i263000
+       ===================================================================== */
+
+    // ── Storage helpers ──────────────────────────────────────────────────────
+    const STORAGE_KEY     = 'fastwheels_valuation_car';
+    const LISTINGS_KEY    = 'fastwheels_listings';
+
+    function getSavedVehicle() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function getListings() {
+      try {
+        const raw = localStorage.getItem(LISTINGS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveListings(list) {
+      try { localStorage.setItem(LISTINGS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    // ── State definitions ────────────────────────────────────────────────────
+    // States: 'no-listing' | 'creating' | 'pending' | 'live'
+    const STATE_CONFIG = {
+      'no-listing': {
+        strip: 'strip-no-listing',
+        iconWrap: 'ico-wrap-gray',
+        icon: '🚘',
+        title: 'No Listings',
+        desc: 'You have no active vehicle listings yet. Use "Sell Your Car" to post your first ad.',
+        primaryLabel: null,
+        secondaryLabel: 'Go to Sell Your Car',
+      },
+      'creating': {
+        strip: 'strip-creating',
+        iconWrap: 'ico-wrap-amber',
+        icon: '📝',
+        title: 'Creating Listing',
+        desc: 'Review your vehicle details below, then confirm to submit for approval.',
+        primaryLabel: 'Submit for Approval',
+        secondaryLabel: 'Cancel',
+      },
+      'pending': {
+        strip: 'strip-pending',
+        iconWrap: 'ico-wrap-blue',
+        icon: '⏳',
+        title: 'Listing Pending Approval',
+        desc: 'Your listing has been submitted and is awaiting FastWheels team review. This usually takes a few minutes.',
+        primaryLabel: 'Mark as Live (Demo)',
+        secondaryLabel: 'Close',
+      },
+      'live': {
+        strip: 'strip-live',
+        iconWrap: 'ico-wrap-green',
+        icon: '✅',
+        title: 'Listing Live',
+        desc: 'Your vehicle ad is now live and visible to buyers across Pakistan. You can edit or remove it at any time.',
+        primaryLabel: 'Edit Listing',
+        secondaryLabel: 'Close',
+      },
+    };
+
+    // ── Modal elements ───────────────────────────────────────────────────────
+    const stateModal   = document.getElementById('state-modal');
+    const smClose      = document.getElementById('sm-close');
+    const smStrip      = document.getElementById('sm-strip');
+    const smIconWrap   = document.getElementById('sm-icon-wrap');
+    const smIcon       = document.getElementById('sm-icon');
+    const smTitle      = document.getElementById('sm-title');
+    const smDesc       = document.getElementById('sm-desc');
+    const smContent    = document.getElementById('sm-content');
+    const smActions    = document.getElementById('sm-actions');
+
+    // Active listing index (for edit/delete operations)
+    let activeListingIdx = null;
+
+    // ── Open / Close modal ───────────────────────────────────────────────────
+    function openStateModal(state, listingIdx) {
+      activeListingIdx = (listingIdx !== undefined) ? listingIdx : null;
+      const cfg = STATE_CONFIG[state] || STATE_CONFIG['no-listing'];
+
+      // Strip colour
+      smStrip.className = 'state-modal-strip ' + cfg.strip;
+
+      // Icon
+      smIconWrap.className = 'state-modal-icon-wrap ' + cfg.iconWrap;
+      smIcon.textContent   = cfg.icon;
+
+      // Text
+      smTitle.textContent = cfg.title;
+      smDesc.textContent  = cfg.desc;
+
+      // Content area
+      smContent.innerHTML = buildModalContent(state, listingIdx);
+
+      // Action buttons
+      smActions.innerHTML = '';
+      if (cfg.primaryLabel) {
+        const primary = document.createElement('button');
+        primary.type = 'button';
+        primary.className = 'btn-modal-primary';
+        primary.textContent = cfg.primaryLabel;
+        primary.addEventListener('click', () => handleModalPrimary(state, listingIdx));
+        smActions.appendChild(primary);
+      }
+      if (cfg.secondaryLabel) {
+        const secondary = document.createElement('button');
+        secondary.type = 'button';
+        secondary.className = 'btn-modal-secondary';
+        secondary.textContent = cfg.secondaryLabel;
+        secondary.addEventListener('click', () => handleModalSecondary(state));
+        smActions.appendChild(secondary);
+      }
+
+      stateModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeStateModal() {
+      stateModal.classList.remove('active');
+      document.body.style.overflow = '';
+      activeListingIdx = null;
+    }
+
+    // ── Build dynamic content area inside modal ──────────────────────────────
+    function buildModalContent(state, listingIdx) {
+      const listings = getListings();
+      const listing  = listingIdx !== null && listings[listingIdx] ? listings[listingIdx] : null;
+
+      if (state === 'creating' && listing) {
+        // State 2: review detail rows before submission
+        const certified = listing.certified ? '✓ FastWheels Certified' : 'Standard Listing';
+        return `
+          <div style="border:1px solid #f1f5f9; border-radius:8px; overflow:hidden; margin-bottom:0.5rem;">
+            <div class="modal-detail-row" style="padding: 0.55rem 0.9rem;">
+              <span class="modal-detail-label">Make</span>
+              <span class="modal-detail-val">${escHtml(listing.make)}</span>
+            </div>
+            <div class="modal-detail-row" style="padding: 0.55rem 0.9rem;">
+              <span class="modal-detail-label">Model</span>
+              <span class="modal-detail-val">${escHtml(listing.model)}</span>
+            </div>
+            <div class="modal-detail-row" style="padding: 0.55rem 0.9rem;">
+              <span class="modal-detail-label">Year</span>
+              <span class="modal-detail-val">${escHtml(listing.year)}</span>
+            </div>
+            <div class="modal-detail-row" style="padding: 0.55rem 0.9rem;">
+              <span class="modal-detail-label">Mileage</span>
+              <span class="modal-detail-val">${escHtml(listing.mileage)}</span>
+            </div>
+            <div class="modal-detail-row" style="padding: 0.55rem 0.9rem;">
+              <span class="modal-detail-label">Price</span>
+              <span class="modal-detail-val">$${Number(listing.price).toLocaleString('en-US')}</span>
+            </div>
+            <div class="modal-detail-row" style="padding: 0.55rem 0.9rem; border-bottom:none;">
+              <span class="modal-detail-label">Inspection</span>
+              <span class="modal-detail-val">${certified}</span>
+            </div>
+          </div>`;
+      }
+
+      if (state === 'live' && listing) {
+        // State 4: show listing title + status
+        return `<div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:0.8rem 1rem; font-size:0.875rem; color:#14532d; font-weight:700;">
+          🚗 ${escHtml(listing.year)} ${escHtml(listing.make)} ${escHtml(listing.model)} — $${Number(listing.price).toLocaleString('en-US')}
+        </div>`;
+      }
+
+      if (state === 'edit' && listing) {
+        // Edit form for existing listing
+        return `
+          <div class="edit-form-row">
+            <div class="edit-form-group">
+              <label for="edit-make">Make</label>
+              <input class="edit-form-control" id="edit-make" type="text" value="${escHtml(listing.make)}">
+            </div>
+            <div class="edit-form-group">
+              <label for="edit-model">Model</label>
+              <input class="edit-form-control" id="edit-model" type="text" value="${escHtml(listing.model)}">
+            </div>
+          </div>
+          <div class="edit-form-row">
+            <div class="edit-form-group">
+              <label for="edit-year">Year</label>
+              <input class="edit-form-control" id="edit-year" type="text" value="${escHtml(listing.year)}">
+            </div>
+            <div class="edit-form-group">
+              <label for="edit-mileage">Mileage</label>
+              <input class="edit-form-control" id="edit-mileage" type="text" value="${escHtml(listing.mileage)}">
+            </div>
+          </div>
+          <div class="edit-form-group">
+            <label for="edit-price">Price ($)</label>
+            <input class="edit-form-control" id="edit-price" type="number" value="${escHtml(String(listing.price))}">
+          </div>`;
+      }
+
+      return '';
+    }
+
+    // ── Primary button action per state ──────────────────────────────────────
+    function handleModalPrimary(state, listingIdx) {
+      const listings = getListings();
+      if (state === 'creating') {
+        // State 2 → 3: advance to Pending
+        if (listingIdx !== null && listings[listingIdx]) {
+          listings[listingIdx].state = 'pending';
+          saveListings(listings);
+        }
+        closeStateModal();
+        renderListings();
+        updateDashStats(listings);
+        updateStepper(listings);
+        // Immediately re-open in pending state to show the transition
+        setTimeout(() => openStateModal('pending', listingIdx), 180);
+
+      } else if (state === 'pending') {
+        // State 3 → 4: Mark as Live (demo)
+        if (listingIdx !== null && listings[listingIdx]) {
+          listings[listingIdx].state = 'live';
+          saveListings(listings);
+        }
+        closeStateModal();
+        renderListings();
+        updateDashStats(listings);
+        updateStepper(listings);
+        setTimeout(() => openStateModal('live', listingIdx), 180);
+
+      } else if (state === 'live') {
+        // "Edit Listing" clicked from Live state → open edit modal
+        closeStateModal();
+        setTimeout(() => openStateModal('edit', listingIdx), 180);
+
+      } else if (state === 'edit') {
+        // Save edits
+        if (listingIdx !== null && listings[listingIdx]) {
+          const makeEl    = document.getElementById('edit-make');
+          const modelEl   = document.getElementById('edit-model');
+          const yearEl    = document.getElementById('edit-year');
+          const mileageEl = document.getElementById('edit-mileage');
+          const priceEl   = document.getElementById('edit-price');
+          if (makeEl)    listings[listingIdx].make    = makeEl.value.trim() || listings[listingIdx].make;
+          if (modelEl)   listings[listingIdx].model   = modelEl.value.trim() || listings[listingIdx].model;
+          if (yearEl)    listings[listingIdx].year    = yearEl.value.trim() || listings[listingIdx].year;
+          if (mileageEl) listings[listingIdx].mileage = mileageEl.value.trim() || listings[listingIdx].mileage;
+          if (priceEl)   listings[listingIdx].price   = Number(priceEl.value) || listings[listingIdx].price;
+          saveListings(listings);
+        }
+        closeStateModal();
+        renderListings();
+      }
+    }
+
+    // ── Secondary button action per state ────────────────────────────────────
+    function handleModalSecondary(state) {
+      if (state === 'no-listing') {
+        window.location.href = 'post-ad.html';
+      } else {
+        closeStateModal();
+      }
+    }
+
+    // ── Close behaviours ─────────────────────────────────────────────────────
+    smClose.addEventListener('click', closeStateModal);
+    stateModal.addEventListener('click', (e) => { if (e.target === stateModal) closeStateModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && stateModal.classList.contains('active')) closeStateModal();
+    });
+
+    // ── Render listing rows in "Edit Listing" section ────────────────────────
+    function renderListings() {
+      const container = document.getElementById('listings-container');
+      const emptyBox  = document.getElementById('empty-state');
+      const listings  = getListings();
+
+      if (!listings.length) {
+        container.innerHTML = '';
+        emptyBox.style.display = 'block';
+        return;
+      }
+      emptyBox.style.display = 'none';
+
+      container.innerHTML = listings.map((l, i) => {
+        const stateLabel = { 'creating': 'Creating', 'pending': 'Pending Approval', 'live': 'Live' }[l.state] || l.state;
+        const badgeCls   = { 'creating': 'badge-creating', 'pending': 'badge-pending', 'live': 'badge-live' }[l.state] || 'badge-no-listing';
+        const certified  = l.certified ? `<span class="status-badge badge-certified">✓ Certified</span>` : '';
+
+        return `
+        <div class="listing-row" id="listing-row-${i}">
+          <img class="listing-thumb" src="../images/taycan.webp" alt="${escHtml(l.year)} ${escHtml(l.make)} ${escHtml(l.model)}">
+          <div class="listing-details">
+            <div class="listing-title">${escHtml(l.year)} ${escHtml(l.make)} ${escHtml(l.model)}</div>
+            <div class="listing-meta">
+              <span>${escHtml(l.mileage)} km</span>
+              ${certified}
+            </div>
+          </div>
+          <div class="listing-price">$${Number(l.price).toLocaleString('en-US')}</div>
+          <span
+            class="status-badge ${badgeCls}"
+            role="button"
+            tabindex="0"
+            aria-label="View state: ${stateLabel}"
+            onclick="openStateModal('${l.state}', ${i})"
+            onkeydown="if(event.key==='Enter')openStateModal('${l.state}', ${i})"
+          >${stateLabel}</span>
+          <div class="listing-actions">
+            <button
+              type="button"
+              class="btn-icon edit"
+              aria-label="Edit listing"
+              title="Edit"
+              onclick="openStateModal('edit', ${i})"
+            >✏️</button>
+            <button
+              type="button"
+              class="btn-icon delete"
+              aria-label="Delete listing"
+              title="Delete"
+              onclick="deleteListing(${i})"
+            >🗑️</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ── Delete a listing ─────────────────────────────────────────────────────
+    function deleteListing(idx) {
+      const listings = getListings();
+      if (idx < 0 || idx >= listings.length) return;
+      listings.splice(idx, 1);
+      saveListings(listings);
+      renderListings();
+      updateDashStats(listings);
+      updateStepper(listings);
+    }
+
+    // ── Update dashboard stat counters ───────────────────────────────────────
+    function updateDashStats(listings) {
+      const statTotal   = document.getElementById('stat-total');
+      const statLive    = document.getElementById('stat-live');
+      const statPending = document.getElementById('stat-pending');
+      const statDraft   = document.getElementById('stat-draft');
+
+      const total   = listings.length;
+      const live    = listings.filter(l => l.state === 'live').length;
+      const pending = listings.filter(l => l.state === 'pending').length;
+      const draft   = listings.filter(l => l.state === 'creating').length;
+
+      if (statTotal)   statTotal.textContent   = total;
+      if (statLive)    statLive.textContent     = live;
+      if (statPending) statPending.textContent  = pending;
+      if (statDraft)   statDraft.textContent    = draft;
+    }
+
+    // ── Update state stepper visual ──────────────────────────────────────────
+    function updateStepper(listings) {
+      // Find the highest-reached state across all listings
+      const order = ['no-listing', 'creating', 'pending', 'live'];
+      let maxStateIdx = 0;
+
+      if (!listings.length) {
+        maxStateIdx = 0;
+      } else {
+        listings.forEach(l => {
+          const idx = order.indexOf(l.state);
+          if (idx > maxStateIdx) maxStateIdx = idx;
+        });
+        // If we have listings, we're at least at state 2 (creating)
+        if (maxStateIdx === 0) maxStateIdx = 1;
+      }
+
+      const steps = ['step-1', 'step-2', 'step-3', 'step-4'];
+      steps.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('done', 'active');
+        const dot = el.querySelector('.stepper-dot');
+
+        if (i < maxStateIdx) {
+          el.classList.add('done');
+          if (dot) dot.textContent = '✓';
+        } else if (i === maxStateIdx) {
+          el.classList.add('active');
+          if (dot) dot.textContent = i + 1;
+        } else {
+          if (dot) dot.textContent = i + 1;
+        }
+      });
+    }
+
+    // ── XSS-safe HTML escape ─────────────────────────────────────────────────
+    function escHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ── Page initialisation ──────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      let listings = getListings();
+
+      // If arriving from "Create a Listing" on the Instant Valuation page,
+      // pull the saved vehicle from storage and create a new listing in 'creating' state.
+      const urlParams = new URLSearchParams(window.location.search);
+      const fromCreate = urlParams.get('from') === 'create';
+
+      if (fromCreate) {
+        const vehicle = getSavedVehicle();
+        if (vehicle && vehicle.make) {
+          // Check if this vehicle is already listed (prevent duplicates from back-nav)
+          const alreadyExists = listings.some(
+            l => l.make === vehicle.make && l.model === vehicle.model &&
+                 l.year === vehicle.year  && l.price === vehicle.price
+          );
+          if (!alreadyExists) {
+            const newListing = {
+              make:      vehicle.make,
+              model:     vehicle.model,
+              year:      vehicle.year,
+              mileage:   vehicle.mileage || '—',
+              price:     vehicle.price   || 0,
+              certified: vehicle.certified || false,
+              state:     'creating',
+              createdAt: new Date().toISOString(),
+            };
+            listings.unshift(newListing);
+            saveListings(listings);
+          }
+          // Open modal at State 2 (Creating Listing) for the first item
+          setTimeout(() => openStateModal('creating', 0), 300);
+        } else {
+          // No vehicle data — show State 1 (No Listings)
+          if (!listings.length) {
+            setTimeout(() => openStateModal('no-listing', null), 300);
+          }
+        }
+      } else if (!listings.length) {
+        // Direct navigation with no listings → show empty state; modal on click
+        // (do not auto-open modal on direct nav)
+      }
+
+      renderListings();
+      updateDashStats(listings);
+      updateStepper(listings);
+    });
+
+    // Expose openStateModal globally so inline onclick handlers work
+    window.openStateModal = openStateModal;
+    window.deleteListing  = deleteListing;
+  </script>
+
+</body>
+</html>

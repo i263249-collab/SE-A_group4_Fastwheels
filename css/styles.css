@@ -6,8 +6,7 @@
 
 /* --------------------------------------------------------------------------
    1. CSS Custom Properties (Theme Variables)
-   ------------------------------------------------------------
-   -------------- */
+   -------------------------------------------------------------------------- */
 :root {
   /* Color Palette */
   --color-primary: #0a3672;         /* Deep Royal Blue */
@@ -136,6 +135,7 @@ button, input, select, textarea {
   outline: 3px solid #ffffff;
 }
 
+/* Accessible visible focus states */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -183,8 +183,40 @@ textarea:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   5. Unified Header Across All Pages
+   5. Top Bar & Header
    -------------------------------------------------------------------------- */
+.top-bar {
+  background-color: var(--color-primary-dark);
+  color: #e2e8f0;
+  font-size: var(--font-size-xs);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.top-bar-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.top-bar-badge {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--border-radius-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .site-header {
   background-color: var(--color-primary);
   color: #ffffff;
@@ -508,65 +540,11 @@ textarea:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   8. Categories ("Browse Used Cars by Category")
-   -------------------------------------------------------------------------- */
-.categories-desktop-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--spacing-lg);
-}
-
-.categories-mobile-grid {
-  display: none;
-}
-
-.category-tile {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-md);
-  padding: 1.5rem 1rem;
-  text-align: center;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--shadow-sm);
-}
-
-.category-tile:hover,
-.category-tile.active {
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
-  background-color: #fff9f9;
-}
-
-.category-tile-icon {
-  font-size: 2.25rem;
-  margin-bottom: 0.5rem;
-  line-height: 1;
-}
-
-.category-tile-name {
-  font-size: var(--font-size-md);
-  font-weight: 700;
-  color: var(--color-primary);
-  margin-bottom: 0.25rem;
-}
-
-.category-tile-count {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-}
-
-/* --------------------------------------------------------------------------
-   9. Car Cards Grid (Vehicle Listings)
+   8. Car Cards Grid (Vehicle Listings)
    -------------------------------------------------------------------------- */
 .cars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: var(--spacing-lg);
 }
 
@@ -1213,11 +1191,150 @@ textarea:focus-visible {
   font-size: 0.95rem;
   max-width: 500px;
   margin: 0 auto 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+9. Category & Brand Showcase
+   -------------------------------------------------------------------------- */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.category-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 1.2rem var(--spacing-sm);
+  text-align: center;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.category-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.category-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.category-name {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.category-count {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+10. Why FastWheels Section
+   -------------------------------------------------------------------------- */
+.value-props-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.prop-card {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.prop-card:nth-child(2) {
+  border-left-color: var(--color-accent);
+}
+
+.prop-card:nth-child(3) {
+  border-left-color: var(--color-primary-light);
+}
+
+.prop-card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prop-card-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.prop-card-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
   line-height: 1.6;
 }
 
 /* --------------------------------------------------------------------------
-   12. Unified Footer Across All Pages
+11. Call to Action (Sell Your Car)
+   -------------------------------------------------------------------------- */
+.cta-banner {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #ffffff;
+  border-radius: var(--border-radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.cta-banner::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 140px;
+  height: 140px;
+  background-color: var(--color-accent);
+  opacity: 0.15;
+  border-radius: 50%;
+}
+
+.cta-banner-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.cta-banner-text {
+  font-size: var(--font-size-md);
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto 1.5rem;
+}
+
+.cta-banner .btn-cta {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  padding: 0.8rem 2rem;
+  border-radius: var(--border-radius-sm);
+  display: inline-block;
+  transition: all var(--transition-fast);
+}
+
+.cta-banner .btn-cta:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+12. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
   background-color: #0f172a;
@@ -1293,7 +1410,7 @@ textarea:focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   13. Responsive Mobile View Rules (max-width: 768px)
+13. Responsive Mobile View Rules (max-width: 768px)
    -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
   .footer-grid {
@@ -1303,63 +1420,12 @@ textarea:focus-visible {
 }
 
 @media (max-width: 768px) {
-  /* Zero horizontal overflow */
-  body, html {
-    overflow-x: hidden !important;
-  }
-
-  /* Compact Mobile Header: Hamburger Left, Logo Center, Action Button Right */
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    padding: 0.6rem var(--spacing-md);
-  }
-
   .mobile-nav-toggle {
-    order: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin: 0;
   }
 
-  .brand {
-    order: 2;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .brand-logo-img {
-    width: 36px;
-    height: 36px;
-  }
-
-  .brand-name {
-    font-size: 1.25rem;
-  }
-
-  .brand-tagline {
-    display: none;
-  }
-
-  .header-cta-group {
-    order: 3;
-    display: flex !important;
-    margin: 0;
-  }
-
-  .btn-post-ad {
-    padding: 0.4rem 0.75rem;
-    font-size: 0.8rem;
-  }
-
-  .btn-post-ad .desktop-text {
-    display: none;
-  }
-
-  /* Dropdown Navigation Menu */
   .main-nav {
     display: none;
     position: absolute;
@@ -1526,14 +1592,14 @@ textarea:focus-visible {
   /* ------------------------------------------------------------------------
      Mobile pages/car-details.html Specifics (Ordered Stack)
      Order:
-     1. image carousel with dots/arrows
-     2. car title & PKR price
-     3. Call Seller (red) and Message (blue) buttons side by side
-     4. Key Information grid (Reg Year, Mileage, Fuel, Engine)
-     5. Seller Comments box
-     6. Request Inspection button
-     7. Make Offer button
-     8. 4-State Inquiry / Message Form
+1. image carousel with dots/arrows
+2. car title & PKR price
+3. Call Seller (red) and Message (blue) buttons side by side
+4. Key Information grid (Reg Year, Mileage, Fuel, Engine)
+5. Seller Comments box
+6. Request Inspection button
+7. Make Offer button
+8. 4-State Inquiry / Message Form
      ------------------------------------------------------------------------ */
   .details-page-layout {
     display: flex !important;
@@ -1714,5 +1780,27 @@ textarea:focus-visible {
   }
   .btn-inventory-subnav .subnav-desc {
     display: none;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .hero-section {
+    padding: 2rem 0 2.5rem;
+  }
+
+  .search-widget {
+    padding: var(--spacing-md);
+  }
+
+  .search-tabs {
+    flex-wrap: wrap;
+  }
+
+  .search-tab-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.4rem 0.5rem;
+    font-size: var(--font-size-xs);
   }
 }

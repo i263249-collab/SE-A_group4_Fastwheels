@@ -1,5 +1,6 @@
-﻿/**
+/**
  * FASTWHEELS - Shared JavaScript Utilities & Vehicle Catalog
+ * Group: SE-A_Group04 | Student ID: i263249 (Merged with i263000)
  * Vanilla JavaScript (Zero third-party frameworks/libraries)
  */
 
@@ -9,8 +10,9 @@
    1. Shared Vehicle Data Structure (Pakistani Marketplace)
    ========================================================================== */
 /**
- * Authentic Pakistani vehicle listings with realistic pricing, specs, and cities.
- * Preserves existing images inside images/ without modifying or deleting them.
+ * Authentic Pakistani vehicle listings representing cars listed across Pakistan.
+ * Uses realistic specifications, pricing, cities, and relative image paths
+ * pointing to images/ without modifying or deleting existing image files.
  */
 const FASTWHEELS_INVENTORY = [
   {
@@ -243,11 +245,11 @@ const FASTWHEELS_INVENTORY = [
     make: 'Koenigsegg',
     model: 'Jesko Absolut Hypercar',
     year: 2023,
-    bodyType: 'SUV',
+    bodyType: 'Coupe',
     pricePKR: 850000000,
     priceDisplay: 'PKR 85.0 Crore',
     city: 'Karachi',
-    condition: 'Used',
+    condition: 'New',
     mileage: '150 km',
     engine: '5.0L Twin-Turbo Flat-Plane V8 (1,600 bhp on E85)',
     transmission: '9-Speed LST (Light Speed Transmission)',
@@ -262,11 +264,86 @@ const FASTWHEELS_INVENTORY = [
     sellerName: 'Elite Motors Pakistan',
     sellerPhone: '+92 300 9999888',
     sellerComments: 'Pristine collectors vehicle with zero track use. Active aerodynamics with carbon fiber body panels and Autoskin automated dihedral synchro-helix doors. FastWheels Verified Exclusive Certificate.'
+  },
+  {
+    id: 'fw-011',
+    make: 'Bentley',
+    model: 'Continental GT V8',
+    year: 2022,
+    bodyType: 'Coupe',
+    pricePKR: 115000000,
+    priceDisplay: 'PKR 11.50 Crore',
+    city: 'Islamabad',
+    condition: 'Used',
+    mileage: '8,200 km',
+    engine: '4.0L Twin-Turbocharged V8 (542 bhp)',
+    transmission: '8-Speed Dual-Clutch Automatic',
+    fuel: 'Petrol',
+    color: 'Sequin Blue Metallic',
+    assembly: 'Imported (UK)',
+    registeredIn: 'Islamabad',
+    image: 'images/bentley.webp',
+    sliderImages: ['images/bentley.webp', 'images/audi.webp', 'images/taycan.webp'],
+    badge: 'Featured',
+    featured: false,
+    sellerName: 'Margalla Luxury Motors',
+    sellerPhone: '+92 300 5192044',
+    sellerComments: 'Low-mileage grand tourer with rotating Bentley display, diamond-quilted hides, and full service records.'
+  },
+  {
+    id: 'fw-012',
+    make: 'Mazda',
+    model: 'RX-Vision Concept Edition',
+    year: 2023,
+    bodyType: 'Coupe',
+    pricePKR: 32000000,
+    priceDisplay: 'PKR 3.20 Crore',
+    city: 'Lahore',
+    condition: 'Used',
+    mileage: '5,400 km',
+    engine: 'SKYACTIV-R Next-Generation Rotary Turbo',
+    transmission: '6-Speed Manual',
+    fuel: 'Rotary Turbo',
+    color: 'Soul Red Crystal Metallic',
+    assembly: 'Imported (Japan)',
+    registeredIn: 'Lahore',
+    image: 'images/mazda.webp',
+    sliderImages: ['images/mazda.webp', 'images/peugeot.webp', 'images/audi.webp'],
+    badge: 'Rare',
+    featured: false,
+    sellerName: 'Model Town Enthusiast Garage',
+    sellerPhone: '+92 321 8401922',
+    sellerComments: 'Enthusiast-maintained collector coupe with Kodo design styling and crisp manual shifter.'
+  },
+  {
+    id: 'fw-013',
+    make: 'Peugeot',
+    model: '508 GT Fastback',
+    year: 2023,
+    bodyType: 'Sedan',
+    pricePKR: 18500000,
+    priceDisplay: 'PKR 1.85 Crore',
+    city: 'Islamabad',
+    condition: 'New',
+    mileage: '1,200 km',
+    engine: '1.6L Turbocharged Plug-In Hybrid',
+    transmission: '8-Speed Automatic',
+    fuel: 'Hybrid',
+    color: 'Celebes Blue',
+    assembly: 'Imported (France)',
+    registeredIn: 'Islamabad',
+    image: 'images/peugeot.webp',
+    sliderImages: ['images/peugeot.webp', 'images/audi.webp', 'images/mazda.webp'],
+    badge: 'Official Dealer',
+    featured: false,
+    sellerName: 'Lucky Motor Showroom',
+    sellerPhone: '+92 302 5081900',
+    sellerComments: 'Dealer demo/showroom fastback featuring i-Cockpit digital cluster, frameless doors, and night vision.'
   }
 ];
 
 /* ==========================================================================
-   2. Favorites Management (Vanilla JS & Local Storage)
+   2. Favorites Management & Formatting / Filtering Helpers
    ========================================================================== */
 function getFavorites() {
   try {
@@ -278,8 +355,7 @@ function getFavorites() {
 }
 
 function isCarFavorited(carId) {
-  const favs = getFavorites();
-  return favs.includes(carId);
+  return getFavorites().includes(carId);
 }
 
 function toggleCarFavorite(carId, event) {
@@ -297,7 +373,6 @@ function toggleCarFavorite(carId, event) {
     localStorage.setItem('fastwheels_favorites', JSON.stringify(favs));
   } catch (e) {}
 
-  // Update UI heart button for this car
   const btns = document.querySelectorAll(`.btn-favorite[data-id="${carId}"]`);
   btns.forEach(btn => {
     const active = favs.includes(carId);
@@ -307,8 +382,36 @@ function toggleCarFavorite(carId, event) {
   });
 }
 
+function formatPKR(amount) {
+  if (amount >= 10000000) {
+    return `PKR ${(amount / 10000000).toFixed(2)} Crore`;
+  }
+  if (amount >= 100000) {
+    return `PKR ${(amount / 100000).toFixed(2)} Lacs`;
+  }
+  return `PKR ${amount.toLocaleString('en-PK')}`;
+}
+
+function filterInventory(criteria = {}) {
+  return FASTWHEELS_INVENTORY.filter(car => {
+    if (criteria.make && criteria.make !== 'All' && car.make.toLowerCase() !== criteria.make.toLowerCase()) {
+      return false;
+    }
+    if (criteria.city && criteria.city !== 'All' && car.city.toLowerCase() !== criteria.city.toLowerCase()) {
+      return false;
+    }
+    if (criteria.condition && criteria.condition !== 'All' && car.condition.toLowerCase() !== criteria.condition.toLowerCase()) {
+      return false;
+    }
+    if (criteria.maxPrice && car.pricePKR > Number(criteria.maxPrice)) {
+      return false;
+    }
+    return true;
+  });
+}
+
 /* ==========================================================================
-   3. Mobile Navigation Helper
+   3. DOM & Interaction Initializers
    ========================================================================== */
 function initMobileNavigation() {
   const toggleBtn = document.querySelector('.mobile-nav-toggle');
@@ -322,7 +425,6 @@ function initMobileNavigation() {
     mainNav.classList.toggle('is-open');
   });
 
-  // Close menu when pressing Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
       mainNav.classList.remove('is-open');
@@ -331,7 +433,6 @@ function initMobileNavigation() {
     }
   });
 
-  // Close when clicking outside of navigation
   document.addEventListener('click', (e) => {
     if (
       mainNav.classList.contains('is-open') &&
@@ -344,17 +445,122 @@ function initMobileNavigation() {
   });
 }
 
+function initSearchTabs() {
+  const tabButtons = document.querySelectorAll('.search-tab-btn');
+  const conditionInput = document.getElementById('search-condition');
+
+  if (!tabButtons.length) return;
+
+  tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      tabButtons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      button.classList.add('active');
+      button.setAttribute('aria-selected', 'true');
+
+      const tabCategory = button.getAttribute('data-tab');
+      if (conditionInput && tabCategory) {
+        conditionInput.value = tabCategory;
+      }
+    });
+  });
+}
+
+function createCarCardHTML(car) {
+  const fav = isCarFavorited(car.id);
+  const detailsHref = window.location.pathname.includes('/pages/')
+    ? `car-details.html?id=${car.id}`
+    : `pages/car-details.html?id=${car.id}`;
+
+  return `
+    <article class="car-card" data-id="${car.id}">
+      <div class="car-card-media">
+        <img src="${car.image}" alt="${car.year} ${car.make} ${car.model}" class="car-card-img" loading="lazy">
+        <span class="car-card-tag">${car.badge}</span>
+        <button type="button" class="btn-favorite ${fav ? 'active' : ''}" data-id="${car.id}" onclick="window.FastWheels.toggleCarFavorite('${car.id}', event)" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}">${fav ? '♥' : '♡'}</button>
+      </div>
+      <div class="car-card-body">
+        <h3 class="car-card-title">${car.year} ${car.make} ${car.model}</h3>
+        <div class="car-card-price">${car.priceDisplay}</div>
+        <div class="car-card-location">
+          <span>📍</span> ${car.city} &bull; ${car.condition}${car.bodyType ? ` &bull; ${car.bodyType}` : ''}
+        </div>
+        <div class="car-card-specs">
+          <div class="car-card-spec-item">
+            <span>${car.mileage}</span>
+            <span>Mileage</span>
+          </div>
+          <div class="car-card-spec-item">
+            <span>${car.fuel}</span>
+            <span>Fuel</span>
+          </div>
+          <div class="car-card-spec-item">
+            <span>${car.transmission.split(' ')[0]}</span>
+            <span>Gear</span>
+          </div>
+        </div>
+      </div>
+      <div class="car-card-actions">
+        <a href="${detailsHref}" class="btn-card btn-card-primary">View Details</a>
+      </div>
+    </article>
+  `;
+}
+
+function renderCarListings(cars) {
+  const container = document.getElementById('featured-cars-container');
+  if (!container) return;
+
+  if (!cars.length) {
+    container.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; background: #fff; border-radius: 8px;">
+        <p style="font-weight: 600; color: var(--color-primary);">No vehicles match your search criteria.</p>
+        <p style="color: var(--color-text-muted); font-size: 0.9rem;">Try selecting "All" or adjusting your price filters.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = cars.map(car => createCarCardHTML(car)).join('');
+}
+
+function viewCarDetails(carId) {
+  const car = FASTWHEELS_INVENTORY.find(item => item.id === carId);
+  if (!car) return;
+  const detailsHref = window.location.pathname.includes('/pages/')
+    ? `car-details.html?id=${car.id}`
+    : `pages/car-details.html?id=${car.id}`;
+  window.location.href = detailsHref;
+}
+
+function contactSeller(carId) {
+  const car = FASTWHEELS_INVENTORY.find(item => item.id === carId);
+  if (!car) return;
+  const info = car.sellerName
+    ? `${car.sellerName} (${car.sellerPhone || 'Verified Seller'})`
+    : `verified seller in ${car.city}`;
+  alert(`FastWheels SafeConnect:\nConnecting you with ${info} for ${car.year} ${car.make} ${car.model}.`);
+}
+
 /* ==========================================================================
    4. Initialize on DOM Ready
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNavigation();
+  initSearchTabs();
 });
 
-// Export FastWheels API object for page scripts
 window.FastWheels = {
   inventory: FASTWHEELS_INVENTORY,
   getFavorites,
   isCarFavorited,
-  toggleCarFavorite
+  toggleCarFavorite,
+  filterInventory,
+  formatPKR,
+  renderCarListings,
+  viewCarDetails,
+  contactSeller
 };
