@@ -1,4 +1,4 @@
-/**
+﻿/**
  * FASTWHEELS - Shared JavaScript Utilities & Vehicle Catalog
  * Vanilla JavaScript (Zero third-party frameworks/libraries)
  */

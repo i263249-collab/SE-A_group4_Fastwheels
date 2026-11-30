@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    FASTWHEELS - Shared Stylesheet
    Automotive Marketplace (PakWheels Style)
    Theme: Royal-Blue & Crimson-Red Theme
@@ -6,7 +6,8 @@
 
 /* --------------------------------------------------------------------------
    1. CSS Custom Properties (Theme Variables)
-   -------------------------------------------------------------------------- */
+   ------------------------------------------------------------
+   -------------- */
 :root {
   /* Color Palette */
   --color-primary: #0a3672;         /* Deep Royal Blue */
@@ -1612,5 +1613,106 @@ textarea:focus-visible {
   .footer-bottom-inner {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+
+/* ==========================================================================
+   FEATURED INVENTORY SUB-NAVIGATION BUTTONS
+   (New Cars Showroom / Certified Used Cars / Compare Cars)
+   Added for: index.html #featured-vehicles, pages/new-cars.html,
+              pages/used-cars.html, pages/compare-cars.html
+   ========================================================================== */
+
+.btn-inventory-subnav {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 170px;
+  padding: 1rem 1.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  color: var(--color-primary);
+  text-decoration: none;
+  font-family: var(--font-family-base);
+  font-weight: 700;
+  transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-inventory-subnav:hover,
+.btn-inventory-subnav:focus-visible {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Accent (red) variant — used for Certified Used Cars */
+.btn-inventory-subnav--accent {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-inventory-subnav--accent:hover,
+.btn-inventory-subnav--accent:focus-visible {
+  background: var(--color-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+}
+
+/* Active / current page state */
+.btn-inventory-subnav--active,
+.btn-inventory-subnav[aria-current="page"] {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.btn-inventory-subnav--active.btn-inventory-subnav--accent,
+.btn-inventory-subnav--accent[aria-current="page"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-inventory-subnav .subnav-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.btn-inventory-subnav .subnav-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.btn-inventory-subnav .subnav-desc {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* Mobile: full-width stack for sub-nav buttons */
+@media (max-width: 600px) {
+  .btn-inventory-subnav {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    min-width: unset;
+  }
+  .btn-inventory-subnav .subnav-icon {
+    font-size: 1.25rem;
+  }
+  .btn-inventory-subnav .subnav-desc {
+    display: none;
   }
 }

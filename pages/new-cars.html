@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse brand new zero-meter cars available in Pakistan on FastWheels. Official dealer pricing, all makes and models.">
+  <title>New Cars Showroom | FastWheels Pakistan</title>
+
+  <!-- Shared CSS Stylesheet -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" type="image/jpeg" href="../images/logo.jpeg">
+</head>
+<body class="used-cars-page">
+
+  <!-- Accessible Skip Link for Keyboard Navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Unified Semantic Header Across All Pages -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="hamburger-icon" aria-hidden="true">&#9776;</span>
+      </button>
+
+      <!-- FastWheels Brand Identity -->
+      <a href="../index.html" class="brand" aria-label="FastWheels Home">
+        <img src="../images/logo.jpeg" alt="FastWheels Official Logo" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="brand-name">Fast<span>Wheels</span></span>
+          <span class="brand-tagline">Drive Your Passion</span>
+        </div>
+      </a>
+
+      <!-- Main Navigation — 5 items, unchanged -->
+      <nav id="primary-navigation" class="main-nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="used-cars.html" class="nav-link active" aria-current="page">Featured Inventory</a></li>
+          <li><a href="car-details.html" class="nav-link">Car Details</a></li>
+          <li><a href="post-ad.html" class="nav-link">Sell Your Car</a></li>
+          <li><a href="../index.html#about-section" class="nav-link">About Us</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Button in Header -->
+      <div class="header-cta-group">
+        <a href="post-ad.html" class="btn-post-ad">
+          <span>+</span> <span class="desktop-text">Post an </span>Ad
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Semantic Main Content -->
+  <main id="main-content" class="container section" style="padding-top: 1.5rem;">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumbs" style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--color-text-muted);">
+      <a href="../index.html" style="color: var(--color-primary); font-weight: 600;">Home</a> &gt;
+      <a href="../index.html#featured-vehicles" style="color: var(--color-primary); font-weight: 600;">Featured Inventory</a> &gt;
+      <span style="color: var(--color-text-main); font-weight: 600;">New Cars Showroom</span>
+    </nav>
+
+    <!-- Page Header Banner -->
+    <div style="background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary)); color: #fff; padding: 1.75rem 1.5rem; border-radius: var(--border-radius-md); margin-bottom: 1.5rem; border-bottom: 3px solid var(--color-accent);">
+      <h1 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">✨ New Cars Showroom</h1>
+      <p style="color: #cbd5e1; font-size: 0.95rem;">Browse brand new zero-meter cars from authorized dealers in Pakistan — official pricing, full warranty, genuine models.</p>
+    </div>
+
+    <!-- Featured Inventory Sub-Navigation -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.75rem;" role="navigation" aria-label="Inventory Sub-Navigation">
+      <a href="new-cars.html" class="btn-inventory-subnav btn-inventory-subnav--active" aria-current="page" aria-label="New Cars Showroom">
+        <span class="subnav-icon" aria-hidden="true">✨</span>
+        <span class="subnav-label">New Cars Showroom</span>
+      </a>
+      <a href="used-cars.html" class="btn-inventory-subnav" aria-label="Certified Used Cars">
+        <span class="subnav-icon" aria-hidden="true">🔍</span>
+        <span class="subnav-label">Certified Used Cars</span>
+      </a>
+      <a href="compare-cars.html" class="btn-inventory-subnav" aria-label="Compare Cars">
+        <span class="subnav-icon" aria-hidden="true">⚖️</span>
+        <span class="subnav-label">Compare Cars</span>
+      </a>
+    </div>
+
+    <!-- Filter Bar -->
+    <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--border-radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;">
+      <div class="form-group" style="flex: 1; min-width: 140px; margin-bottom: 0;">
+        <label for="nc-make" style="font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); display: block; margin-bottom: 0.3rem;">Make</label>
+        <select id="nc-make" class="form-control" onchange="filterNewCars()">
+          <option value="All">All Makes</option>
+          <option value="Toyota">Toyota</option>
+          <option value="Honda">Honda</option>
+          <option value="Suzuki">Suzuki</option>
+          <option value="Audi">Audi</option>
+          <option value="Porsche">Porsche</option>
+          <option value="Tesla">Tesla</option>
+          <option value="Koenigsegg">Koenigsegg</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex: 1; min-width: 140px; margin-bottom: 0;">
+        <label for="nc-body" style="font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); display: block; margin-bottom: 0.3rem;">Body Type</label>
+        <select id="nc-body" class="form-control" onchange="filterNewCars()">
+          <option value="All">All Types</option>
+          <option value="Sedan">Sedan</option>
+          <option value="SUV">SUV</option>
+          <option value="Hatchback">Hatchback</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex: 1; min-width: 140px; margin-bottom: 0;">
+        <label for="nc-sort" style="font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); display: block; margin-bottom: 0.3rem;">Sort By</label>
+        <select id="nc-sort" class="form-control" onchange="filterNewCars()">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+      <button type="button" class="btn-small-reset" onclick="resetNewCarsFilters()" style="height: 2.5rem; padding: 0 1rem; align-self: flex-end;">↺ Reset</button>
+    </div>
+
+    <!-- Results Count -->
+    <p style="font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+      Showing <strong id="nc-count">6</strong> new cars
+    </p>
+
+    <!-- New Cars Grid -->
+    <div id="new-cars-container" class="cars-grid">
+      <!-- Populated by JS below; also includes static fallback cards -->
+    </div>
+
+  </main>
+
+  <!-- Unified Semantic Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-top">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Fast<span>Wheels</span></h3>
+          <p>FastWheels is Pakistan's premier automotive technology marketplace, built with semantic HTML5, pure CSS3, and vanilla JavaScript.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Inventory</h4>
+          <ul class="footer-links">
+            <li><a href="new-cars.html">New Cars Showroom</a></li>
+            <li><a href="used-cars.html">Certified Used Cars</a></li>
+            <li><a href="compare-cars.html">Compare Cars</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Cars by City</h4>
+          <ul class="footer-links">
+            <li><a href="used-cars.html?city=Lahore">Cars in Lahore</a></li>
+            <li><a href="used-cars.html?city=Karachi">Cars in Karachi</a></li>
+            <li><a href="used-cars.html?city=Islamabad">Cars in Islamabad</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html#about-section">About FastWheels</a></li>
+            <li><a href="post-ad.html">Sell Your Car</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>&copy; 2026 FastWheels Pakistan. All rights reserved. Developed for SE-A_Group04.</div>
+        <div>Helpline: 042-111-WHEELS (94335) &bull; Mon - Sat: 9:00 AM - 8:00 PM</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared JS -->
+  <script src="../js/main.js"></script>
+
+  <!-- New Cars Page Script -->
+  <script>
+    'use strict';
+
+    /* New Cars inventory — condition: 'New' / 'Zero Meter' */
+    const NEW_CARS_INVENTORY = [
+      {
+        id: 'nc-001',
+        make: 'Toyota',
+        model: 'Corolla Cross 1.8 Hybrid',
+        year: 2026,
+        bodyType: 'SUV',
+        pricePKR: 8950000,
+        priceDisplay: 'PKR 89.5 Lacs',
+        city: 'Lahore',
+        condition: 'New',
+        mileage: '0 km',
+        fuel: 'Hybrid',
+        transmission: 'e-CVT Automatic',
+        image: 'images/mazda.webp',
+        badge: 'Zero Meter',
+        dealerName: 'Toyota Walton Motors Lahore',
+        warranty: '3 Years / 100,000 km'
+      },
+      {
+        id: 'nc-002',
+        make: 'Honda',
+        model: 'HR-V RS e:HEV',
+        year: 2026,
+        bodyType: 'SUV',
+        pricePKR: 11500000,
+        priceDisplay: 'PKR 1.15 Crore',
+        city: 'Karachi',
+        condition: 'New',
+        mileage: '0 km',
+        fuel: 'Hybrid',
+        transmission: 'e-CVT Automatic',
+        image: 'images/peugeot.webp',
+        badge: 'Zero Meter',
+        dealerName: 'Honda City Motors Karachi',
+        warranty: '3 Years / 60,000 km'
+      },
+      {
+        id: 'nc-003',
+        make: 'Suzuki',
+        model: 'Swift GL+ CVT',
+        year: 2026,
+        bodyType: 'Hatchback',
+        pricePKR: 3450000,
+        priceDisplay: 'PKR 34.5 Lacs',
+        city: 'Islamabad',
+        condition: 'New',
+        mileage: '0 km',
+        fuel: 'Petrol',
+        transmission: 'CVT Automatic',
+        image: 'images/bentley.webp',
+        badge: 'Zero Meter',
+        dealerName: 'Pak Suzuki Islamabad',
+        warranty: '3 Years / 60,000 km'
+      },
+      {
+        id: 'nc-004',
+        make: 'Audi',
+        model: 'Q7 55 TFSI quattro',
+        year: 2026,
+        bodyType: 'SUV',
+        pricePKR: 68000000,
+        priceDisplay: 'PKR 6.80 Crore',
+        city: 'Lahore',
+        condition: 'New',
+        mileage: '0 km',
+        fuel: 'Petrol',
+        transmission: '8-Speed Tiptronic Automatic',
+        image: 'images/audi.webp',
+        badge: 'Zero Meter',
+        dealerName: 'Audi Pakistan (Official)',
+        warranty: '5 Years / Unlimited km'
+      },
+      {
+        id: 'nc-005',
+        make: 'Porsche',
+        model: 'Cayenne E-Hybrid Coupe',
+        year: 2026,
+        bodyType: 'SUV',
+        pricePKR: 92000000,
+        priceDisplay: 'PKR 9.20 Crore',
+        city: 'Karachi',
+        condition: 'New',
+        mileage: '0 km',
+        fuel: 'Plug-in Hybrid',
+        transmission: '8-Speed Tiptronic S Automatic',
+        image: 'images/taycan.webp',
+        badge: 'Zero Meter',
+        dealerName: 'Porsche Centre Karachi',
+        warranty: '4 Years / Unlimited km'
+      },
+      {
+        id: 'nc-006',
+        make: 'Tesla',
+        model: 'Model 3 Long Range AWD',
+        year: 2026,
+        bodyType: 'Sedan',
+        pricePKR: 44000000,
+        priceDisplay: 'PKR 4.40 Crore',
+        city: 'Islamabad',
+        condition: 'New',
+        mileage: '0 km',
+        fuel: 'Electric',
+        transmission: 'Single Speed Direct Drive',
+        image: 'images/tesla.webp',
+        badge: 'Zero Meter',
+        dealerName: 'Tesla Authorised Islamabad',
+        warranty: '4 Years / 80,000 km'
+      }
+    ];
+
+    let activeNewCarsFilters = { make: 'All', body: 'All', sort: 'default' };
+
+    function filterNewCars() {
+      activeNewCarsFilters.make = document.getElementById('nc-make').value;
+      activeNewCarsFilters.body = document.getElementById('nc-body').value;
+      activeNewCarsFilters.sort = document.getElementById('nc-sort').value;
+      renderNewCars();
+    }
+
+    function resetNewCarsFilters() {
+      document.getElementById('nc-make').value = 'All';
+      document.getElementById('nc-body').value = 'All';
+      document.getElementById('nc-sort').value = 'default';
+      activeNewCarsFilters = { make: 'All', body: 'All', sort: 'default' };
+      renderNewCars();
+    }
+
+    function renderNewCars() {
+      let list = [...NEW_CARS_INVENTORY];
+
+      if (activeNewCarsFilters.make !== 'All') {
+        list = list.filter(c => c.make === activeNewCarsFilters.make);
+      }
+      if (activeNewCarsFilters.body !== 'All') {
+        list = list.filter(c => c.bodyType === activeNewCarsFilters.body);
+      }
+      if (activeNewCarsFilters.sort === 'price-asc') {
+        list.sort((a, b) => a.pricePKR - b.pricePKR);
+      } else if (activeNewCarsFilters.sort === 'price-desc') {
+        list.sort((a, b) => b.pricePKR - a.pricePKR);
+      }
+
+      const countEl = document.getElementById('nc-count');
+      if (countEl) countEl.textContent = list.length;
+
+      const container = document.getElementById('new-cars-container');
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.5rem; background: #ffffff; border-radius: 8px; border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;" aria-hidden="true">🔍</div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem;">No Matching New Cars Found</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto 1.25rem;">
+              No vehicles match the selected filters. Click below to clear all filters.
+            </p>
+            <button type="button" class="btn-search-action" style="padding: 0.6rem 1.5rem;" onclick="resetNewCarsFilters()">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(car => `
+        <article class="car-card" data-id="${car.id}">
+          <div class="car-card-media">
+            <img src="../${car.image}" alt="${car.make} ${car.model}" class="car-card-img" loading="lazy">
+            <span class="car-card-tag">${car.badge}</span>
+          </div>
+          <div class="car-card-body">
+            <h3 class="car-card-title">${car.year} ${car.make} ${car.model}</h3>
+            <div class="car-card-price">${car.priceDisplay}</div>
+            <div class="car-card-location"><span>📍</span> ${car.city} &bull; New &bull; ${car.bodyType}</div>
+            <div class="car-card-specs">
+              <div class="car-card-spec-item">
+                <span>${car.mileage}</span>
+                <span>Mileage</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>${car.fuel}</span>
+                <span>Fuel</span>
+              </div>
+              <div class="car-card-spec-item">
+                <span>${car.transmission.split(' ')[0]}</span>
+                <span>Gear</span>
+              </div>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--color-success); font-weight: 600; margin-top: 0.5rem;">🏢 ${car.dealerName}</div>
+            <div style="font-size: 0.78rem; color: var(--color-text-muted); margin-top: 0.2rem;">🛡️ Warranty: ${car.warranty}</div>
+          </div>
+          <div class="car-card-actions">
+            <a href="car-details.html?id=${car.id}" class="btn-card btn-card-primary">View Details</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderNewCars);
+  </script>
+</body>
+</html>
