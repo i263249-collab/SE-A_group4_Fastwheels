@@ -646,7 +646,7 @@
         <div class="dash-stat-card">
           <div class="dash-stat-icon blue">🚗</div>
           <div>
-            <div class="dash-stat-num" id="stat-total">1</div>
+            <div class="dash-stat-num" id="stat-total">0</div>
             <div class="dash-stat-label">Total Listings</div>
           </div>
         </div>
@@ -660,7 +660,7 @@
         <div class="dash-stat-card">
           <div class="dash-stat-icon amber">⏳</div>
           <div>
-            <div class="dash-stat-num" id="stat-pending">1</div>
+            <div class="dash-stat-num" id="stat-pending">0</div>
             <div class="dash-stat-label">Pending Approval</div>
           </div>
         </div>
@@ -668,7 +668,7 @@
           <div class="dash-stat-icon red">🗂️</div>
           <div>
             <div class="dash-stat-num" id="stat-draft">0</div>
-            <div class="dash-stat-label">Drafts</div>
+            <div class="dash-stat-label">Creating / Drafts</div>
           </div>
         </div>
       </div>
@@ -677,17 +677,17 @@
       <div class="state-stepper-wrap" aria-label="Listing state flow">
         <div class="state-stepper" id="state-stepper">
           <!-- State 1 -->
-          <div class="stepper-item done" id="step-1">
-            <div class="stepper-dot">✓</div>
+          <div class="stepper-item active" id="step-1">
+            <div class="stepper-dot">1</div>
             <div class="stepper-label">No Listings</div>
           </div>
           <!-- State 2 -->
-          <div class="stepper-item done" id="step-2">
-            <div class="stepper-dot">✓</div>
+          <div class="stepper-item" id="step-2">
+            <div class="stepper-dot">2</div>
             <div class="stepper-label">Creating Listing</div>
           </div>
           <!-- State 3 -->
-          <div class="stepper-item active" id="step-3">
+          <div class="stepper-item" id="step-3">
             <div class="stepper-dot">3</div>
             <div class="stepper-label">Pending Approval</div>
           </div>
@@ -707,10 +707,8 @@
     <section aria-labelledby="edit-listing-heading" style="margin-top: 2.5rem;">
       <h2 id="edit-listing-heading" class="dash-section-heading">Edit Listing</h2>
 
-      <!-- Listing rows container — populated from localStorage or placeholder -->
-      <div id="listings-container">
-        <!-- Populated by JS on DOMContentLoaded -->
-      </div>
+      <!-- Listing rows container — populated from localStorage -->
+      <div id="listings-container"></div>
 
       <!-- Empty-state shown when no listings exist -->
       <div id="empty-state" class="empty-state-box" style="display: none;">
@@ -728,7 +726,6 @@
 
   <!-- ===================================================================
        STATE MODAL / POPUP — 4 States
-       Triggered on page-load (from "Create a Listing" btn) or by clicking a status badge
        =================================================================== -->
   <div
     id="state-modal"
@@ -768,8 +765,7 @@
   </div>
 
   <!-- ===================================================================
-       Shared Footer — exact copy from post-ad.html / instant-valuation.html
-       Only "Assigned Page" label changed for 3rd page
+       Shared Footer
        =================================================================== -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-top">
@@ -831,30 +827,93 @@
        Roll No: i263000 | Branch: i263000
        ===================================================================== */
 
-    // ── Storage helpers ──────────────────────────────────────────────────────
-    const STORAGE_KEY     = 'fastwheels_valuation_car';
-    const LISTINGS_KEY    = 'fastwheels_listings';
+    const STORAGE_KEY  = 'fastwheels_valuation_car';
+    const LISTINGS_KEY = 'fastwheels_listings';
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeNumber(val, fallback) {
+      if (val === undefined || val === null || val === '') return fallback;
+      const cleaned = Number(String(val).replace(/[^0-9.]/g, ''));
+      return Number.isFinite(cleaned) && cleaned > 0 ? cleaned : fallback;
+    }
 
     function getSavedVehicle() {
       try {
         const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
         return raw ? JSON.parse(raw) : null;
-      } catch (e) { return null; }
+      } catch (e) {
+        return null;
+      }
     }
 
     function getListings() {
       try {
         const raw = localStorage.getItem(LISTINGS_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) { return []; }
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
     }
 
     function saveListings(list) {
-      try { localStorage.setItem(LISTINGS_KEY, JSON.stringify(list)); } catch (e) {}
+      try {
+        localStorage.setItem(LISTINGS_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function buildListingFromVehicle(vehicle, status = 'creating') {
+      const priceNum = normalizeNumber(
+        vehicle.price ?? vehicle.estimatedPrice ?? vehicle.valuation,
+        2500000
+      );
+      return {
+        id: vehicle.id || ('FW-' + Date.now()),
+        make: vehicle.make || 'Toyota',
+        model: vehicle.model || 'Corolla',
+        year: vehicle.year || '2021',
+        mileage: vehicle.mileage || '35,000 km',
+        city: vehicle.city || 'Islamabad',
+        price: priceNum,
+        certified: Boolean(vehicle.certified ?? vehicle.inspected ?? true),
+        status: status,
+        image: vehicle.image || '../images/logo.jpeg'
+      };
+    }
+
+    function syncIncomingVehicleIfAny() {
+      const saved = getSavedVehicle();
+      if (!saved) return getListings();
+
+      const listings = getListings();
+      const candidate = buildListingFromVehicle(saved, 'creating');
+
+      const alreadyExists = listings.some(
+        (item) =>
+          String(item.make).toLowerCase() === String(candidate.make).toLowerCase() &&
+          String(item.model).toLowerCase() === String(candidate.model).toLowerCase() &&
+          String(item.year) === String(candidate.year) &&
+          Number(item.price) === Number(candidate.price)
+      );
+
+      if (!alreadyExists) {
+        listings.unshift(candidate);
+        saveListings(listings);
+      }
+
+      return listings;
     }
 
     // ── State definitions ────────────────────────────────────────────────────
-    // States: 'no-listing' | 'creating' | 'pending' | 'live'
+    // States: 'no-listing' | 'creating' | 'pending' | 'live' | 'edit'
     const STATE_CONFIG = {
       'no-listing': {
         strip: 'strip-no-listing',
@@ -879,8 +938,8 @@
         iconWrap: 'ico-wrap-blue',
         icon: '⏳',
         title: 'Listing Pending Approval',
-        desc: 'Your listing has been submitted and is awaiting FastWheels team review. This usually takes a few minutes.',
-        primaryLabel: 'Mark as Live (Demo)',
+        desc: 'Your listing has been submitted and is awaiting FastWheels team review.',
+        primaryLabel: 'Mark as Live',
         secondaryLabel: 'Close',
       },
       'live': {
@@ -888,61 +947,63 @@
         iconWrap: 'ico-wrap-green',
         icon: '✅',
         title: 'Listing Live',
-        desc: 'Your vehicle ad is now live and visible to buyers across Pakistan. You can edit or remove it at any time.',
+        desc: 'Your vehicle ad is now live and visible to buyers. You can edit or remove it at any time.',
         primaryLabel: 'Edit Listing',
         secondaryLabel: 'Close',
+      },
+      'edit': {
+        strip: 'strip-pending',
+        iconWrap: 'ico-wrap-blue',
+        icon: '✏️',
+        title: 'Edit Listing Details',
+        desc: 'Update your vehicle details and status below, then save changes.',
+        primaryLabel: 'Save Changes',
+        secondaryLabel: 'Cancel',
       },
     };
 
     // ── Modal elements ───────────────────────────────────────────────────────
-    const stateModal   = document.getElementById('state-modal');
-    const smClose      = document.getElementById('sm-close');
-    const smStrip      = document.getElementById('sm-strip');
-    const smIconWrap   = document.getElementById('sm-icon-wrap');
-    const smIcon       = document.getElementById('sm-icon');
-    const smTitle      = document.getElementById('sm-title');
-    const smDesc       = document.getElementById('sm-desc');
-    const smContent    = document.getElementById('sm-content');
-    const smActions    = document.getElementById('sm-actions');
+    const stateModal = document.getElementById('state-modal');
+    const smClose    = document.getElementById('sm-close');
+    const smStrip    = document.getElementById('sm-strip');
+    const smIconWrap = document.getElementById('sm-icon-wrap');
+    const smIcon     = document.getElementById('sm-icon');
+    const smTitle    = document.getElementById('sm-title');
+    const smDesc     = document.getElementById('sm-desc');
+    const smContent  = document.getElementById('sm-content');
+    const smActions  = document.getElementById('sm-actions');
 
-    // Active listing index (for edit/delete operations)
     let activeListingIdx = null;
+    let activeModalState = null;
 
-    // ── Open / Close modal ───────────────────────────────────────────────────
     function openStateModal(state, listingIdx) {
-      activeListingIdx = (listingIdx !== undefined) ? listingIdx : null;
+      activeListingIdx = (typeof listingIdx === 'number') ? listingIdx : null;
+      activeModalState = state;
       const cfg = STATE_CONFIG[state] || STATE_CONFIG['no-listing'];
 
-      // Strip colour
-      smStrip.className = 'state-modal-strip ' + cfg.strip;
-
-      // Icon
+      smStrip.className    = 'state-modal-strip ' + cfg.strip;
       smIconWrap.className = 'state-modal-icon-wrap ' + cfg.iconWrap;
       smIcon.textContent   = cfg.icon;
+      smTitle.textContent  = cfg.title;
+      smDesc.textContent   = cfg.desc;
+      smContent.innerHTML  = buildModalContent(state, activeListingIdx);
+      smActions.innerHTML  = '';
 
-      // Text
-      smTitle.textContent = cfg.title;
-      smDesc.textContent  = cfg.desc;
-
-      // Content area
-      smContent.innerHTML = buildModalContent(state, listingIdx);
-
-      // Action buttons
-      smActions.innerHTML = '';
       if (cfg.primaryLabel) {
         const primary = document.createElement('button');
         primary.type = 'button';
         primary.className = 'btn-modal-primary';
         primary.textContent = cfg.primaryLabel;
-        primary.addEventListener('click', () => handleModalPrimary(state, listingIdx));
+        primary.addEventListener('click', () => handleModalPrimary(state, activeListingIdx));
         smActions.appendChild(primary);
       }
+
       if (cfg.secondaryLabel) {
         const secondary = document.createElement('button');
         secondary.type = 'button';
         secondary.className = 'btn-modal-secondary';
         secondary.textContent = cfg.secondaryLabel;
-        secondary.addEventListener('click', () => handleModalSecondary(state));
+        secondary.addEventListener('click', () => handleModalSecondary(state, activeListingIdx));
         smActions.appendChild(secondary);
       }
 
@@ -954,15 +1015,14 @@
       stateModal.classList.remove('active');
       document.body.style.overflow = '';
       activeListingIdx = null;
+      activeModalState = null;
     }
 
-    // ── Build dynamic content area inside modal ──────────────────────────────
     function buildModalContent(state, listingIdx) {
       const listings = getListings();
-      const listing  = listingIdx !== null && listings[listingIdx] ? listings[listingIdx] : null;
+      const listing  = (listingIdx !== null && listings[listingIdx]) ? listings[listingIdx] : null;
 
       if (state === 'creating' && listing) {
-        // State 2: review detail rows before submission
         const certified = listing.certified ? '✓ FastWheels Certified' : 'Standard Listing';
         return `
           <div style="border:1px solid #f1f5f9; border-radius:8px; overflow:hidden; margin-bottom:0.5rem;">
@@ -984,307 +1044,237 @@
             </div>
             <div class="modal-detail-row" style="padding: 0.55rem 0.9rem;">
               <span class="modal-detail-label">Price</span>
-              <span class="modal-detail-val">$${Number(listing.price).toLocaleString('en-US')}</span>
+              <span class="modal-detail-val">PKR ${Number(listing.price).toLocaleString('en-US')}</span>
             </div>
             <div class="modal-detail-row" style="padding: 0.55rem 0.9rem; border-bottom:none;">
               <span class="modal-detail-label">Inspection</span>
-              <span class="modal-detail-val">${certified}</span>
+              <span class="modal-detail-val">${escHtml(certified)}</span>
             </div>
-          </div>`;
-      }
-
-      if (state === 'live' && listing) {
-        // State 4: show listing title + status
-        return `<div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:0.8rem 1rem; font-size:0.875rem; color:#14532d; font-weight:700;">
-          🚗 ${escHtml(listing.year)} ${escHtml(listing.make)} ${escHtml(listing.model)} — $${Number(listing.price).toLocaleString('en-US')}
-        </div>`;
+          </div>
+        `;
       }
 
       if (state === 'edit' && listing) {
-        // Edit form for existing listing
         return `
-          <div class="edit-form-row">
-            <div class="edit-form-group">
-              <label for="edit-make">Make</label>
-              <input class="edit-form-control" id="edit-make" type="text" value="${escHtml(listing.make)}">
+          <div>
+            <div class="edit-form-row">
+              <div class="edit-form-group">
+                <label for="edit-make">Make</label>
+                <input id="edit-make" type="text" class="edit-form-control" value="${escHtml(listing.make)}">
+              </div>
+              <div class="edit-form-group">
+                <label for="edit-model">Model</label>
+                <input id="edit-model" type="text" class="edit-form-control" value="${escHtml(listing.model)}">
+              </div>
             </div>
-            <div class="edit-form-group">
-              <label for="edit-model">Model</label>
-              <input class="edit-form-control" id="edit-model" type="text" value="${escHtml(listing.model)}">
+            <div class="edit-form-row">
+              <div class="edit-form-group">
+                <label for="edit-year">Year</label>
+                <input id="edit-year" type="text" class="edit-form-control" value="${escHtml(listing.year)}">
+              </div>
+              <div class="edit-form-group">
+                <label for="edit-mileage">Mileage</label>
+                <input id="edit-mileage" type="text" class="edit-form-control" value="${escHtml(listing.mileage)}">
+              </div>
+            </div>
+            <div class="edit-form-row">
+              <div class="edit-form-group">
+                <label for="edit-price">Price (PKR)</label>
+                <input id="edit-price" type="number" class="edit-form-control" value="${escHtml(listing.price)}">
+              </div>
+              <div class="edit-form-group">
+                <label for="edit-status">Status</label>
+                <select id="edit-status" class="edit-form-control">
+                  <option value="creating" ${listing.status === 'creating' ? 'selected' : ''}>Creating / Draft</option>
+                  <option value="pending" ${listing.status === 'pending' ? 'selected' : ''}>Pending Approval</option>
+                  <option value="live" ${listing.status === 'live' ? 'selected' : ''}>Live</option>
+                </select>
+              </div>
             </div>
           </div>
-          <div class="edit-form-row">
-            <div class="edit-form-group">
-              <label for="edit-year">Year</label>
-              <input class="edit-form-control" id="edit-year" type="text" value="${escHtml(listing.year)}">
-            </div>
-            <div class="edit-form-group">
-              <label for="edit-mileage">Mileage</label>
-              <input class="edit-form-control" id="edit-mileage" type="text" value="${escHtml(listing.mileage)}">
-            </div>
-          </div>
-          <div class="edit-form-group">
-            <label for="edit-price">Price ($)</label>
-            <input class="edit-form-control" id="edit-price" type="number" value="${escHtml(String(listing.price))}">
-          </div>`;
+        `;
       }
 
       return '';
     }
 
-    // ── Primary button action per state ──────────────────────────────────────
     function handleModalPrimary(state, listingIdx) {
       const listings = getListings();
-      if (state === 'creating') {
-        // State 2 → 3: advance to Pending
-        if (listingIdx !== null && listings[listingIdx]) {
-          listings[listingIdx].state = 'pending';
-          saveListings(listings);
-        }
-        closeStateModal();
-        renderListings();
-        updateDashStats(listings);
-        updateStepper(listings);
-        // Immediately re-open in pending state to show the transition
-        setTimeout(() => openStateModal('pending', listingIdx), 180);
 
-      } else if (state === 'pending') {
-        // State 3 → 4: Mark as Live (demo)
-        if (listingIdx !== null && listings[listingIdx]) {
-          listings[listingIdx].state = 'live';
-          saveListings(listings);
-        }
-        closeStateModal();
-        renderListings();
-        updateDashStats(listings);
-        updateStepper(listings);
-        setTimeout(() => openStateModal('live', listingIdx), 180);
+      if (state === 'creating' && listingIdx !== null && listings[listingIdx]) {
+        listings[listingIdx].status = 'pending';
+        saveListings(listings);
+        renderAll();
+        openStateModal('pending', listingIdx);
+        return;
+      }
 
-      } else if (state === 'live') {
-        // "Edit Listing" clicked from Live state → open edit modal
-        closeStateModal();
-        setTimeout(() => openStateModal('edit', listingIdx), 180);
+      if (state === 'pending' && listingIdx !== null && listings[listingIdx]) {
+        listings[listingIdx].status = 'live';
+        saveListings(listings);
+        renderAll();
+        openStateModal('live', listingIdx);
+        return;
+      }
 
-      } else if (state === 'edit') {
-        // Save edits
-        if (listingIdx !== null && listings[listingIdx]) {
-          const makeEl    = document.getElementById('edit-make');
-          const modelEl   = document.getElementById('edit-model');
-          const yearEl    = document.getElementById('edit-year');
-          const mileageEl = document.getElementById('edit-mileage');
-          const priceEl   = document.getElementById('edit-price');
-          if (makeEl)    listings[listingIdx].make    = makeEl.value.trim() || listings[listingIdx].make;
-          if (modelEl)   listings[listingIdx].model   = modelEl.value.trim() || listings[listingIdx].model;
-          if (yearEl)    listings[listingIdx].year    = yearEl.value.trim() || listings[listingIdx].year;
-          if (mileageEl) listings[listingIdx].mileage = mileageEl.value.trim() || listings[listingIdx].mileage;
-          if (priceEl)   listings[listingIdx].price   = Number(priceEl.value) || listings[listingIdx].price;
-          saveListings(listings);
-        }
+      if (state === 'live' && listingIdx !== null && listings[listingIdx]) {
+        openStateModal('edit', listingIdx);
+        return;
+      }
+
+      if (state === 'edit' && listingIdx !== null && listings[listingIdx]) {
+        const makeVal    = (document.getElementById('edit-make')?.value || '').trim();
+        const modelVal   = (document.getElementById('edit-model')?.value || '').trim();
+        const yearVal    = (document.getElementById('edit-year')?.value || '').trim();
+        const mileageVal = (document.getElementById('edit-mileage')?.value || '').trim();
+        const priceVal   = normalizeNumber(document.getElementById('edit-price')?.value, listings[listingIdx].price);
+        const statusVal  = document.getElementById('edit-status')?.value || listings[listingIdx].status;
+
+        listings[listingIdx] = {
+          ...listings[listingIdx],
+          make: makeVal || listings[listingIdx].make,
+          model: modelVal || listings[listingIdx].model,
+          year: yearVal || listings[listingIdx].year,
+          mileage: mileageVal || listings[listingIdx].mileage,
+          price: priceVal,
+          status: statusVal,
+        };
+
+        saveListings(listings);
+        renderAll();
         closeStateModal();
-        renderListings();
       }
     }
 
-    // ── Secondary button action per state ────────────────────────────────────
     function handleModalSecondary(state) {
       if (state === 'no-listing') {
         window.location.href = 'post-ad.html';
+        return;
+      }
+      closeStateModal();
+    }
+
+    function deleteListing(idx) {
+      const listings = getListings();
+      if (!listings[idx]) return;
+      listings.splice(idx, 1);
+      saveListings(listings);
+      renderAll();
+    }
+
+    function getStatusBadgeHtml(status, idx) {
+      const map = {
+        creating: { cls: 'badge-creating', label: '📝 Creating / Draft' },
+        pending:  { cls: 'badge-pending',  label: '⏳ Pending Approval' },
+        live:     { cls: 'badge-live',     label: '✅ Live' },
+      };
+      const info = map[status] || map.pending;
+      return `<button type="button" class="status-badge ${info.cls}" onclick="openStateModal('${status}', ${idx})" title="Click to view status details">${info.label}</button>`;
+    }
+
+    function updateDashboardStats(listings) {
+      const total   = listings.length;
+      const live    = listings.filter((l) => l.status === 'live').length;
+      const pending = listings.filter((l) => l.status === 'pending').length;
+      const draft   = listings.filter((l) => l.status === 'creating').length;
+
+      document.getElementById('stat-total').textContent   = String(total);
+      document.getElementById('stat-live').textContent    = String(live);
+      document.getElementById('stat-pending').textContent = String(pending);
+      document.getElementById('stat-draft').textContent   = String(draft);
+
+      const s1 = document.getElementById('step-1');
+      const s2 = document.getElementById('step-2');
+      const s3 = document.getElementById('step-3');
+      const s4 = document.getElementById('step-4');
+
+      [s1, s2, s3, s4].forEach((el) => el.classList.remove('done', 'active'));
+
+      if (total === 0) {
+        s1.classList.add('active');
+      } else if (live > 0) {
+        s1.classList.add('done');
+        s2.classList.add('done');
+        s3.classList.add('done');
+        s4.classList.add('active');
+      } else if (pending > 0) {
+        s1.classList.add('done');
+        s2.classList.add('done');
+        s3.classList.add('active');
       } else {
-        closeStateModal();
+        s1.classList.add('done');
+        s2.classList.add('active');
       }
     }
 
-    // ── Close behaviours ─────────────────────────────────────────────────────
-    smClose.addEventListener('click', closeStateModal);
-    stateModal.addEventListener('click', (e) => { if (e.target === stateModal) closeStateModal(); });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && stateModal.classList.contains('active')) closeStateModal();
-    });
-
-    // ── Render listing rows in "Edit Listing" section ────────────────────────
     function renderListings() {
       const container = document.getElementById('listings-container');
       const emptyBox  = document.getElementById('empty-state');
       const listings  = getListings();
+
+      updateDashboardStats(listings);
 
       if (!listings.length) {
         container.innerHTML = '';
         emptyBox.style.display = 'block';
         return;
       }
+
       emptyBox.style.display = 'none';
-
-      container.innerHTML = listings.map((l, i) => {
-        const stateLabel = { 'creating': 'Creating', 'pending': 'Pending Approval', 'live': 'Live' }[l.state] || l.state;
-        const badgeCls   = { 'creating': 'badge-creating', 'pending': 'badge-pending', 'live': 'badge-live' }[l.state] || 'badge-no-listing';
-        const certified  = l.certified ? `<span class="status-badge badge-certified">✓ Certified</span>` : '';
-
+      container.innerHTML = listings.map((item, idx) => {
+        const certBadge = item.certified
+          ? `<span class="status-badge badge-certified">✓ Certified</span>`
+          : '';
         return `
-        <div class="listing-row" id="listing-row-${i}">
-          <img class="listing-thumb" src="../images/taycan.webp" alt="${escHtml(l.year)} ${escHtml(l.make)} ${escHtml(l.model)}">
-          <div class="listing-details">
-            <div class="listing-title">${escHtml(l.year)} ${escHtml(l.make)} ${escHtml(l.model)}</div>
-            <div class="listing-meta">
-              <span>${escHtml(l.mileage)} km</span>
-              ${certified}
+          <div class="listing-row">
+            <img src="${escHtml(item.image || '../images/logo.jpeg')}" alt="${escHtml(item.make)} ${escHtml(item.model)}" class="listing-thumb">
+            <div class="listing-details">
+              <div class="listing-title">${escHtml(item.year)} ${escHtml(item.make)} ${escHtml(item.model)}</div>
+              <div class="listing-meta">
+                <span>Mileage: ${escHtml(item.mileage)}</span>
+                <span>City: ${escHtml(item.city || 'Pakistan')}</span>
+                ${certBadge}
+              </div>
+            </div>
+            <div class="listing-price">PKR ${Number(item.price || 0).toLocaleString('en-US')}</div>
+            <div>${getStatusBadgeHtml(item.status || 'pending', idx)}</div>
+            <div class="listing-actions">
+              <button type="button" class="btn-icon edit" onclick="openStateModal('edit', ${idx})" title="Edit Listing" aria-label="Edit Listing">✏️</button>
+              <button type="button" class="btn-icon delete" onclick="deleteListing(${idx})" title="Delete Listing" aria-label="Delete Listing">🗑️</button>
             </div>
           </div>
-          <div class="listing-price">$${Number(l.price).toLocaleString('en-US')}</div>
-          <span
-            class="status-badge ${badgeCls}"
-            role="button"
-            tabindex="0"
-            aria-label="View state: ${stateLabel}"
-            onclick="openStateModal('${l.state}', ${i})"
-            onkeydown="if(event.key==='Enter')openStateModal('${l.state}', ${i})"
-          >${stateLabel}</span>
-          <div class="listing-actions">
-            <button
-              type="button"
-              class="btn-icon edit"
-              aria-label="Edit listing"
-              title="Edit"
-              onclick="openStateModal('edit', ${i})"
-            >✏️</button>
-            <button
-              type="button"
-              class="btn-icon delete"
-              aria-label="Delete listing"
-              title="Delete"
-              onclick="deleteListing(${i})"
-            >🗑️</button>
-          </div>
-        </div>`;
+        `;
       }).join('');
     }
 
-    // ── Delete a listing ─────────────────────────────────────────────────────
-    function deleteListing(idx) {
-      const listings = getListings();
-      if (idx < 0 || idx >= listings.length) return;
-      listings.splice(idx, 1);
-      saveListings(listings);
+    function renderAll() {
       renderListings();
-      updateDashStats(listings);
-      updateStepper(listings);
     }
 
-    // ── Update dashboard stat counters ───────────────────────────────────────
-    function updateDashStats(listings) {
-      const statTotal   = document.getElementById('stat-total');
-      const statLive    = document.getElementById('stat-live');
-      const statPending = document.getElementById('stat-pending');
-      const statDraft   = document.getElementById('stat-draft');
-
-      const total   = listings.length;
-      const live    = listings.filter(l => l.state === 'live').length;
-      const pending = listings.filter(l => l.state === 'pending').length;
-      const draft   = listings.filter(l => l.state === 'creating').length;
-
-      if (statTotal)   statTotal.textContent   = total;
-      if (statLive)    statLive.textContent     = live;
-      if (statPending) statPending.textContent  = pending;
-      if (statDraft)   statDraft.textContent    = draft;
-    }
-
-    // ── Update state stepper visual ──────────────────────────────────────────
-    function updateStepper(listings) {
-      // Find the highest-reached state across all listings
-      const order = ['no-listing', 'creating', 'pending', 'live'];
-      let maxStateIdx = 0;
-
-      if (!listings.length) {
-        maxStateIdx = 0;
-      } else {
-        listings.forEach(l => {
-          const idx = order.indexOf(l.state);
-          if (idx > maxStateIdx) maxStateIdx = idx;
-        });
-        // If we have listings, we're at least at state 2 (creating)
-        if (maxStateIdx === 0) maxStateIdx = 1;
+    smClose.addEventListener('click', closeStateModal);
+    stateModal.addEventListener('click', (e) => {
+      if (e.target === stateModal) closeStateModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && stateModal.classList.contains('active')) {
+        closeStateModal();
       }
-
-      const steps = ['step-1', 'step-2', 'step-3', 'step-4'];
-      steps.forEach((id, i) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.remove('done', 'active');
-        const dot = el.querySelector('.stepper-dot');
-
-        if (i < maxStateIdx) {
-          el.classList.add('done');
-          if (dot) dot.textContent = '✓';
-        } else if (i === maxStateIdx) {
-          el.classList.add('active');
-          if (dot) dot.textContent = i + 1;
-        } else {
-          if (dot) dot.textContent = i + 1;
-        }
-      });
-    }
-
-    // ── XSS-safe HTML escape ─────────────────────────────────────────────────
-    function escHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // ── Page initialisation ──────────────────────────────────────────────────
-    document.addEventListener('DOMContentLoaded', () => {
-      let listings = getListings();
-
-      // If arriving from "Create a Listing" on the Instant Valuation page,
-      // pull the saved vehicle from storage and create a new listing in 'creating' state.
-      const urlParams = new URLSearchParams(window.location.search);
-      const fromCreate = urlParams.get('from') === 'create';
-
-      if (fromCreate) {
-        const vehicle = getSavedVehicle();
-        if (vehicle && vehicle.make) {
-          // Check if this vehicle is already listed (prevent duplicates from back-nav)
-          const alreadyExists = listings.some(
-            l => l.make === vehicle.make && l.model === vehicle.model &&
-                 l.year === vehicle.year  && l.price === vehicle.price
-          );
-          if (!alreadyExists) {
-            const newListing = {
-              make:      vehicle.make,
-              model:     vehicle.model,
-              year:      vehicle.year,
-              mileage:   vehicle.mileage || '—',
-              price:     vehicle.price   || 0,
-              certified: vehicle.certified || false,
-              state:     'creating',
-              createdAt: new Date().toISOString(),
-            };
-            listings.unshift(newListing);
-            saveListings(listings);
-          }
-          // Open modal at State 2 (Creating Listing) for the first item
-          setTimeout(() => openStateModal('creating', 0), 300);
-        } else {
-          // No vehicle data — show State 1 (No Listings)
-          if (!listings.length) {
-            setTimeout(() => openStateModal('no-listing', null), 300);
-          }
-        }
-      } else if (!listings.length) {
-        // Direct navigation with no listings → show empty state; modal on click
-        // (do not auto-open modal on direct nav)
-      }
-
-      renderListings();
-      updateDashStats(listings);
-      updateStepper(listings);
     });
 
-    // Expose openStateModal globally so inline onclick handlers work
-    window.openStateModal = openStateModal;
-    window.deleteListing  = deleteListing;
-  </script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const listings = syncIncomingVehicleIfAny();
+      renderAll();
 
+      const params = new URLSearchParams(window.location.search);
+      const fromCreate = params.get('from') === 'create';
+
+      if (fromCreate && listings.length > 0) {
+        const targetIdx = listings.findIndex((l) => l.status === 'creating');
+        openStateModal('creating', targetIdx >= 0 ? targetIdx : 0);
+      } else if (listings.length === 0) {
+        openStateModal('no-listing');
+      }
+    });
+  </script>
 </body>
 </html>
